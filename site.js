@@ -68,6 +68,11 @@
         '<p>' + dateLong(g) + (g.time ? ', ' + clock(g.time) : '') + ' · ' + esc(g.venue) + '</p></div>' +
         '<div class="next__actions">' + (g.tickets ? ext(g.tickets, 'Tickets', 'btn') : '') + '<a class="btn btn--quiet" href="season.html">Full season</a></div></div></div>';
     },
+    heroNext: function (d) {
+      var g = split(d).upcoming[0];
+      if (!g) return '';
+      return '<a href="season.html"><span class="label">Next performance</span><b>' + md(g.title) + '</b><span>' + dateLong(g) + ' · ' + esc(g.venue) + '</span></a>';
+    },
     quotes: function (d) {
       return d.press.quotes.map(function (q) {
         return '<blockquote class="quote"><p>“' + esc(q.text) + '”</p><footer>' + esc(q.source) + ', ' + esc(q.date) + '</footer></blockquote>';
