@@ -129,8 +129,8 @@
   },
 
   "home": {
-    "_help": "Photos in the moving filmstrip at the top of Home, in order (keys from photos.items). Any mix of portrait and landscape works; each shows uncropped.",
-    "film": ["6813", "9289", "3684", "7395", "8234", "2224", "7694", "3705", "1284", "7691", "6820", "7397"]
+    "_help": "The four overlapping photos at the top of Home (keys from photos.items). 1 is the large one in the middle (portrait). 2 sits top right and 4 bottom left (both landscape); 3 sits bottom right (portrait). Each shows uncropped.",
+    "collage": ["3686", "7395", "8234", "9289"]
   },
 
   "photos": {
