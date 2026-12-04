@@ -1,0 +1,176 @@
+{
+  "_note": "Single source for Jamie's season, biographies, positions, premieres and photos. Edit here; the pages render from this file. After editing, bump ?v= on data.json is not needed (it is fetched fresh), but bump ?v= on site.css/site.js after changing those.",
+
+  "person": {
+    "_help": "Basic facts used in metadata and the contact page. email stays null until Matthew supplies a public address; the contact form stays hidden while it is null. Never add a phone number.",
+    "name": "Jamie Loback",
+    "role": "Conductor",
+    "city": "Ottawa",
+    "email": null
+  },
+
+  "bio": {
+    "_help": "Two versions. short must stand on its own. long adds detail but no new main points. Wrap titles of works in *asterisks*; they render in italics and stay italic when copied. Paragraphs in long are separate strings. Hometown (Rankin) comes from ArtsFile, Feb 2018.",
+    "short": "Jamie Loback is an Ottawa choral conductor and a champion of new choral music. He is Artistic Director of the Capital Chamber Choir and the Ottawa Regional Youth Choir, and Director of Music at St. Joseph's Parish in Ottawa. With the Capital Chamber Choir he has premiered many Canadian works, given Canadian premieres of music from abroad, and regularly prepares choruses for the National Arts Centre Orchestra. He conducted the 2025 Ontario Youth Choir and received Choirs Ontario's 2026 President's Leadership Award. He holds a Master of Music from the University of Ottawa.",
+    "long": [
+      "Jamie Loback is an Ottawa choral conductor whose work centres on new music, especially by Canadian and emerging composers. He is Artistic Director of the Capital Chamber Choir and the Ottawa Regional Youth Choir, and has been Director of Music at St. Joseph's Parish in Ottawa since 2005, where he leads the parish's three choirs.",
+      "He took over the Capital Chamber Choir in 2012. Since then the choir has premiered many Canadian works and given Canadian premieres of contemporary music from abroad, with a particular affinity for composers from the Baltic states and Northern Europe. It has sung with Ēriks Ešenvalds, Ola Gjeilo, Morten Lauridsen and John Rutter, released an album of Canadian music, *The Delight of Paradise*, in 2017, and won second prize for mixed-voice adult choirs at the 2019 National Competition for Canadian Amateur Choirs. Jamie regularly prepares the choir for the National Arts Centre Orchestra, and led it at Choral Canada's Podium festival in St. John's in 2018 and in Victoria in 2026.",
+      "At the Ottawa Regional Youth Choir, which he has led since 2012, singers aged 15 to 25 perform the major works for choir and orchestra alongside new pieces by student composers. The choir's intern programs train young conductors, collaborative pianists, arts administrators and music educators.",
+      "Jamie was Children's Chorus Master for Opera Lyra Ottawa, conducted the Ottawa Catholic School Board Chamber Choir, and was Artistic Director of the Ottawa Children's Choir from 2015 to 2021. In 2025 he conducted the Ontario Youth Choir, the provincial honour choir of Choirs Ontario, and in 2026 he received Choirs Ontario's President's Leadership Award.",
+      "He grew up in Rankin, in the Ottawa Valley, and trained as a pianist and organist. He holds a Master of Music from the University of Ottawa."
+    ]
+  },
+
+  "press": {
+    "_help": "Short, real quotes only, with source and date. Shown on Home.",
+    "quotes": [
+      { "text": "Loback's conducting was crystalline.", "source": "Natasha Gauthier, ArtsFile", "date": "May 2018" },
+      { "text": "A convincing, convicted effort under Loback's limpid direction.", "source": "Natasha Gauthier, ArtsFile", "date": "December 2019" }
+    ]
+  },
+
+  "ensembles": {
+    "_help": "The three posts on Home and About. photo is a key from photos.items, used for the hover preview; it shows Jamie, not that ensemble.",
+    "items": [
+      { "name": "Capital Chamber Choir", "title": "Artistic Director", "since": "2012", "url": "https://www.capitalchamberchoir.ca/", "photo": "3705",
+        "text": "An auditioned chamber choir from the National Capital Region, singing mostly a cappella, with a focus on Canadian and contemporary music." },
+      { "name": "Ottawa Regional Youth Choir", "title": "Artistic Director", "since": "2012", "url": "https://oryc.ca/", "photo": "9289",
+        "text": "Singers aged 15 to 25 in the major works for choir and orchestra, with intern programs for young conductors, pianists, composers and administrators." },
+      { "name": "St. Joseph's Parish, Ottawa", "title": "Director of Music", "since": "2005", "url": "https://st-josephs.ca/", "photo": "8234",
+        "text": "Three parish choirs at St. Joseph's in Sandy Hill, where Jamie first played as pianist and organist." }
+    ]
+  },
+
+  "positions": {
+    "_help": "Career list on About, newest first. Years as shown.",
+    "items": [
+      { "years": "2026", "title": "President's Leadership Award", "org": "Choirs Ontario" },
+      { "years": "2025", "title": "Conductor", "org": "Ontario Youth Choir" },
+      { "years": "2015–2021", "title": "Artistic Director", "org": "Ottawa Children's Choir" },
+      { "years": "2012–", "title": "Artistic Director", "org": "Ottawa Regional Youth Choir" },
+      { "years": "2012–", "title": "Artistic Director", "org": "Capital Chamber Choir" },
+      { "years": "2012–2013", "title": "Children's Chorus Master", "org": "Opera Lyra Ottawa" },
+      { "years": "2010–2015", "title": "Conductor", "org": "Ottawa Catholic School Board Chamber Choir" },
+      { "years": "2005–", "title": "Director of Music", "org": "St. Joseph's Parish, Ottawa" }
+    ]
+  },
+
+  "recognition": {
+    "_help": "Shown on Home (dark band) and About. The Rideau Hall year is inferred from the choir's site, which lists it beside the 2019 competition; open until confirmed.",
+    "items": [
+      { "year": "2026", "text": "President's Leadership Award", "detail": "Choirs Ontario" },
+      { "year": "2026", "text": "Featured choir, Podium, Victoria", "detail": "Capital Chamber Choir · Choral Canada" },
+      { "year": "2025", "text": "Conductor, Ontario Youth Choir", "detail": "Choirs Ontario" },
+      { "year": "2019", "text": "Second prize, mixed-voice adult choirs", "detail": "National Competition for Canadian Amateur Choirs · Capital Chamber Choir" },
+      { "year": "2018", "text": "Spotlight concerts, Podium, St. John's", "detail": "Capital Chamber Choir · Choral Canada" }
+    ]
+  },
+
+  "premieres": {
+    "_help": "World premieres Jamie conducted. Add a row per work. Timothy Mott's 2013 premiere is left out until its title is known.",
+    "items": [
+      { "year": "2024", "composer": "Madox Terrell & Matthew Menard", "work": "Inferno", "detail": "On Dante's text · Ottawa Regional Youth Choir · Creation concert" },
+      { "year": "2018", "composer": "Madox Terrell", "work": "Quoniam Iniquitates", "detail": "Capital Chamber Choir" },
+      { "year": "2018", "composer": "Emily Green", "work": "In Flanders Fields", "detail": "Capital Chamber Choir" }
+    ]
+  },
+
+  "recording": {
+    "_help": "Albums. links open in a new tab.",
+    "items": [
+      { "title": "The Delight of Paradise", "year": "2017", "artist": "Capital Chamber Choir",
+        "detail": "Music by Nicholas Piper, Kelly-Marie Murphy, Christine Donkin, Steven Gellman, Andrea MacWilliams, Timothy Mott and Jocelyn Morlock.",
+        "links": [
+          { "label": "Apple Music", "url": "https://itunes.apple.com/ca/album/the-delight-of-paradise/id1228240031" },
+          { "label": "Spotify", "url": "https://open.spotify.com/artist/3A9Ayd5glnitW8lpF4Mqor" }
+        ] }
+    ]
+  },
+
+  "season": {
+    "_help": "One entry per performance. date YYYY-MM-DD, time HH:MM (24h). Past dates move to 'Earlier this season' automatically. ensemble is the label shown above the title. role is optional (e.g. chorus preparation). programme: works, *asterisks* for titles. Messiah at the NAC: Jamie prepares the Capital Chamber Choir; the NAC conductor is not named on the choir's page. Mahler 3 at the NAC (June 17–18, 2027) is left out until it's confirmed the choir sings.",
+    "items": [
+      { "date": "2026-11-08", "time": "15:00", "ensemble": "Ottawa Regional Youth Choir", "title": "Duruflé's Requiem",
+        "programme": "Duruflé, *Requiem*", "venue": "St. Barnabas Apostle and Martyr", "address": "70 James Street, Ottawa",
+        "tickets": "https://www.zeffy.com/en-CA/ticketing/ottawa-regional-youth-choir-2026-27-season-tickets" },
+      { "date": "2026-11-13", "time": "19:00", "ensemble": "Capital Chamber Choir", "title": "Vespers by candlelight",
+        "programme": "Roman Hurko, *Vespers*; Frank Martin, *Mass for Double Choir*", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
+        "tickets": "https://www.capitalchamberchoir.ca/" },
+      { "date": "2026-12-12", "time": "19:30", "ensemble": "Ottawa Regional Youth Choir", "title": "Handel's Messiah",
+        "programme": "Handel, *Messiah*, with guest instrumentalists", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
+        "tickets": "https://www.zeffy.com/en-CA/ticketing/ottawa-regional-youth-choir-2026-27-season-tickets" },
+      { "date": "2026-12-15", "time": "19:00", "ensemble": "Capital Chamber Choir", "role": "Chorus preparation", "title": "Messiah at the NAC",
+        "programme": "Handel, *Messiah*, with the National Arts Centre Orchestra and the Cantata Singers of Ottawa", "venue": "National Arts Centre, Southam Hall", "address": "1 Elgin Street, Ottawa",
+        "tickets": "https://nac-cna.ca/en/event/40408" },
+      { "date": "2026-12-16", "time": "19:00", "ensemble": "Capital Chamber Choir", "role": "Chorus preparation", "title": "Messiah at the NAC",
+        "programme": "Handel, *Messiah*, with the National Arts Centre Orchestra and the Cantata Singers of Ottawa", "venue": "National Arts Centre, Southam Hall", "address": "1 Elgin Street, Ottawa",
+        "tickets": "https://nac-cna.ca/en/event/40408" },
+      { "date": "2027-01-31", "time": "15:00", "ensemble": "Ottawa Regional Youth Choir", "title": "Young Maestros' Showcase",
+        "programme": "Choral, solo and small-ensemble music chosen by the choristers", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
+        "tickets": "https://www.zeffy.com/en-CA/ticketing/ottawa-regional-youth-choir-2026-27-season-tickets" },
+      { "date": "2027-02-14", "time": "15:00", "ensemble": "Capital Chamber Choir", "title": "Fire Chord",
+        "programme": "Martín Palmeri, *Misa Tango*; music by Stuart Beatch, Morten Lauridsen, Andrea MacWilliams and Eric Whitacre", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
+        "tickets": "https://www.capitalchamberchoir.ca/" },
+      { "date": "2027-03-07", "time": "15:00", "ensemble": "Ottawa Regional Youth Choir", "title": "St. Joe's Supper Table Concert",
+        "programme": "Admission by donation at the door", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa" },
+      { "date": "2027-04-18", "time": "15:00", "ensemble": "Capital Chamber Choir", "title": "O Lux Beatissima",
+        "programme": "Music by Christopher Ducasse, Ko Matsushita, Corrinne Philippon, Uģis Prauliņš, Eric Whitacre and Hyo-Won Woo", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
+        "tickets": "https://www.capitalchamberchoir.ca/" },
+      { "date": "2027-04-25", "time": "15:00", "ensemble": "Ottawa Regional Youth Choir", "title": "From Darkness to Light",
+        "programme": "Rachmaninoff, *All-Night Vigil*; Ola Gjeilo, *Sunrise Mass*", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
+        "tickets": "https://www.zeffy.com/en-CA/ticketing/ottawa-regional-youth-choir-2026-27-season-tickets" },
+      { "date": "2027-05-15", "time": "19:30", "ensemble": "Ottawa Regional Youth Choir", "title": "Canadian Centennial Choir at 60",
+        "programme": "With the Canadian Centennial Choir, for its 60th anniversary", "venue": "Centretown United Church", "address": "507 Bank Street, Ottawa",
+        "tickets": "https://www.zeffy.com/en-CA/ticketing/60th-anniversary-concert-2" },
+      { "date": "2027-06-13", "time": "15:00", "ensemble": "Capital Chamber Choir", "title": "Emerging Composers of Our Time",
+        "programme": "Ottawa premieres, works from the past year, and music by the choir's own members and alumni", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
+        "tickets": "https://www.capitalchamberchoir.ca/" }
+    ]
+  },
+
+  "photos": {
+    "_help": "All photos by Curtis Perry, cleared for use. Files: images/<key>-full.jpg (long side 1800) and images/<key>-thumb.jpg (760). w/h are the full size. focal is CSS object-position. groups are the Photos page sections; lead is the photo shown beside the index. press marks photos offered for download. The two family photos (7551, 7594) are deliberately not exported.",
+    "credit": "Curtis Perry",
+    "items": {
+      "1284": { "w": 1440, "h": 1800, "focal": "45% 25%", "alt": "Jamie Loback in a red scarf, leading a rehearsal beside a grand piano" },
+      "2224": { "w": 1440, "h": 1800, "focal": "55% 30%", "alt": "Jamie Loback conducting, baton raised" },
+      "3684": { "w": 1440, "h": 1800, "focal": "45% 30%", "alt": "Jamie Loback conducting by candlelight, in profile" },
+      "3686": { "w": 1440, "h": 1800, "focal": "40% 35%", "alt": "Jamie Loback conducting by candlelight, baton raised" },
+      "3705": { "w": 1440, "h": 1800, "focal": "40% 30%", "alt": "Jamie Loback conducting by candlelight, looking down" },
+      "6813": { "w": 1440, "h": 1800, "focal": "65% 30%", "alt": "Jamie Loback conducting a string ensemble in a candlelit church" },
+      "6820": { "w": 1440, "h": 1800, "focal": "65% 35%", "alt": "Jamie Loback conducting a string ensemble, cueing with his left hand" },
+      "7344": { "w": 1440, "h": 1800, "focal": "70% 40%", "alt": "Jamie Loback at the podium in a church sanctuary" },
+      "7395": { "w": 1800, "h": 1350, "focal": "40% 35%", "alt": "Jamie Loback laughing with a colleague at the podium" },
+      "7397": { "w": 1440, "h": 1800, "focal": "45% 35%", "alt": "Jamie Loback and a colleague talking over a score" },
+      "7691": { "w": 1440, "h": 1800, "focal": "55% 40%", "alt": "Jamie Loback conducting a rehearsal from beside the piano" },
+      "7694": { "w": 1440, "h": 1800, "focal": "55% 40%", "alt": "Jamie Loback working through a score with a young singer" },
+      "8234": { "w": 1440, "h": 1800, "focal": "55% 45%", "alt": "Jamie Loback at the piano" },
+      "9289": { "w": 1800, "h": 1200, "focal": "70% 40%", "alt": "Jamie Loback conducting singers at close range" }
+    },
+    "groups": [
+      { "title": "In concert", "date": "November 2025", "lead": "3686", "keys": ["3686", "3684", "3705", "2224", "6813", "6820"] },
+      { "title": "In rehearsal", "date": "May 2026", "lead": "9289", "keys": ["9289", "7691", "8234", "7694"] },
+      { "title": "In rehearsal", "date": "April 2026", "lead": "7395", "keys": ["7395", "7397", "7344"] },
+      { "title": "In rehearsal", "date": "January 2026", "lead": "1284", "keys": ["1284"] }
+    ],
+    "press": ["3686", "3684", "3705", "2224", "9289", "8234"]
+  },
+
+  "links": {
+    "_help": "Ensemble and listening links for the footer and contact page.",
+    "items": [
+      { "label": "Capital Chamber Choir", "url": "https://www.capitalchamberchoir.ca/" },
+      { "label": "Ottawa Regional Youth Choir", "url": "https://oryc.ca/" },
+      { "label": "St. Joseph's Parish", "url": "https://st-josephs.ca/" }
+    ]
+  },
+
+  "contacts": {
+    "_help": "Organisation contacts on the Contact page. Organisation addresses only.",
+    "items": [
+      { "label": "Capital Chamber Choir", "detail": "Concerts, auditions and bookings", "email": "info@capitalchamberchoir.ca", "url": "https://www.capitalchamberchoir.ca/" },
+      { "label": "Ottawa Regional Youth Choir", "detail": "Auditions for singers aged 15 to 25, and the intern programs", "url": "https://oryc.ca/contact-us/" },
+      { "label": "St. Joseph's Parish", "detail": "Parish music and liturgy", "url": "https://st-josephs.ca/" }
+    ]
+  }
+}
