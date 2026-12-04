@@ -99,7 +99,7 @@
       }).join('') + '</ul>';
     },
     strip: function (d) {
-      return ['3684', '9289', '6813', '7395'].map(function (k) {
+      return ['3684', '7691', '6813', '7397'].map(function (k) {
         var p = d.photos.items[k];
         return '<a href="photos.html" data-reveal><img src="' + img(k) + '" alt="' + esc(p.alt) + '" loading="lazy" style="object-position:' + esc(p.focal) + '"></a>';
       }).join('');

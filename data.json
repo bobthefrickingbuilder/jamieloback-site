@@ -30,11 +30,11 @@
   },
 
   "ensembles": {
-    "_help": "The three posts on Home and About. photo is a key from photos.items, used for the hover preview; it shows Jamie, not that ensemble.",
+    "_help": "The three posts on Home and About. photo is a key from photos.items, used for the hover preview; it shows Jamie, not that ensemble. Use portrait photos (1440x1800) so the 4:5 preview shows the whole frame.",
     "items": [
       { "name": "Capital Chamber Choir", "title": "Artistic Director", "since": "2012", "url": "https://www.capitalchamberchoir.ca/", "photo": "3705",
         "text": "An auditioned chamber choir from the National Capital Region, singing mostly a cappella, with a focus on Canadian and contemporary music." },
-      { "name": "Ottawa Regional Youth Choir", "title": "Artistic Director", "since": "2012", "url": "https://oryc.ca/", "photo": "9289",
+      { "name": "Ottawa Regional Youth Choir", "title": "Artistic Director", "since": "2012", "url": "https://oryc.ca/", "photo": "7691",
         "text": "Singers aged 15 to 25 in the major works for choir and orchestra, with intern programs for young conductors, pianists, composers and administrators." },
       { "name": "St. Joseph's Parish, Ottawa", "title": "Director of Music", "since": "2005", "url": "https://st-josephs.ca/", "photo": "8234",
         "text": "Three parish choirs at St. Joseph's in Sandy Hill, where Jamie first played as pianist and organist." }
@@ -153,7 +153,7 @@
       { "title": "In rehearsal", "date": "April 2026", "lead": "7395", "keys": ["7395", "7397", "7344"] },
       { "title": "In rehearsal", "date": "January 2026", "lead": "1284", "keys": ["1284"] }
     ],
-    "press": ["3686", "3684", "3705", "2224", "9289", "8234"]
+    "press": ["3686", "3684", "3705", "2224", "7691", "8234"]
   },
 
   "links": {
