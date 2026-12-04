@@ -85,6 +85,9 @@
         return '<blockquote class="quote"><p>“' + esc(q.text) + '”</p><footer>' + esc(q.source) + ', ' + esc(q.date) + '</footer></blockquote>';
       }).join('');
     },
+    band: function (d) {
+      return '<ul>' + d.ensembles.items.map(function (e) { return '<li>' + esc(e.name) + '</li>'; }).join('') + '</ul>';
+    },
     ensembles: function (d) {
       return '<ul class="ens">' + d.ensembles.items.map(function (e, i) {
         return '<li data-reveal><a href="' + esc(e.url) + '" target="_blank" rel="noopener" data-photo="' + esc(e.photo) + '">' +
