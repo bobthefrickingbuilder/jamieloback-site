@@ -128,6 +128,11 @@
     ]
   },
 
+  "home": {
+    "_help": "Photos in the moving filmstrip at the top of Home, in order (keys from photos.items). Any mix of portrait and landscape works; each shows uncropped.",
+    "film": ["6813", "9289", "3684", "7395", "8234", "2224", "7694", "3705", "1284", "7691", "6820", "7397"]
+  },
+
   "photos": {
     "_help": "All photos by Curtis Perry, cleared for use. Files: images/<key>-full.jpg (long side 1800) and images/<key>-thumb.jpg (760). w/h are the full size. focal is CSS object-position. groups are the Photos page sections; lead is the photo shown beside the index. press marks photos offered for download. The two family photos (7551, 7594) are deliberately not exported.",
     "credit": "Curtis Perry",
