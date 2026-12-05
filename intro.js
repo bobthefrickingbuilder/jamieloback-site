@@ -3,6 +3,7 @@
    The rule swings flat and stretches, the initials glide to their places and the rest of
    each name unfurls out of them into the JAMIE / LOBACK logo. A click (or tap, Enter or
    Space) breaks the screen into flip tiles in a wave from that point, revealing the page.
+   A click before the logo has finished fades straight to the page instead.
 
    The inline script in <head> decides before first paint: never with reduced motion,
    once per browser, never when arriving from another page of the site. Add ?intro to the
@@ -12,7 +13,6 @@
   'use strict';
   var root = document.documentElement;
   var intro = document.querySelector('[data-intro]');
-  var skipBtn = document.querySelector('[data-jli-skip]');
   if (!intro) return;
   if (!root.classList.contains('intro-on') || !intro.animate) { finish(); return; }
 
@@ -33,7 +33,7 @@
     FLIP: 950,
     FLIP_EASE: 'cubic-bezier(.65,0,.35,1)',
     DIP: .92,
-    SKIP_FADE: 250
+    FADE: 600             // a click before the logo has finished: fade straight to the page
   };
 
   var stage = intro.querySelector('.jli-stage');
@@ -46,7 +46,6 @@
   try { localStorage.setItem('jl-intro-played', '1'); } catch (e) {}
   root.classList.add('intro-run');
   intro.classList.add('is-running');
-  if (skipBtn) skipBtn.classList.add('is-running');
   document.body.style.overflow = 'hidden';
   hint.textContent = matchMedia('(hover: none) and (pointer: coarse)').matches ? 'Tap anywhere' : 'Click anywhere';
 
@@ -160,21 +159,19 @@
     })).then(finish, finish);
   }
 
-  function skip() {
-    if (state === 'done') return;
-    var hadFocus = document.activeElement === skipBtn;
+  /* A click while the logo is still forming: no tiles, just fade to the page */
+  function fadeOut() {
+    if (state === 'done' || state === 'breaking') return;
     state = 'breaking';
     root.classList.add('intro-out');
-    intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.SKIP_FADE, fill: 'forwards' }).finished.then(function () {
-      finish();
-      if (hadFocus) { var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); } }
-    });
+    intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T.FADE, easing: 'ease', fill: 'forwards' }).finished.then(finish, finish);
   }
+  /* Click, tap, Enter or Space: tiles once the logo is complete, a fade before that */
+  function go(x, y) { if (state === 'waiting') breakApart(x, y); else fadeOut(); }
 
   function finish() {
     state = 'done';
     if (intro.parentNode) intro.remove();
-    if (skipBtn && skipBtn.parentNode) skipBtn.remove();
     root.classList.remove('intro-on', 'intro-run', 'intro-out');
     document.body.style.overflow = '';
     document.removeEventListener('keydown', onKey);
@@ -182,15 +179,12 @@
   }
 
   function onKey(e) {
-    if (e.key === 'Escape') skip();
-    else if ((e.key === 'Enter' || e.key === ' ') && !(e.target.closest && e.target.closest('[data-jli-skip]'))) {
-      e.preventDefault(); breakApart(innerWidth / 2, innerHeight / 2);
-    }
+    if (e.key === 'Escape') fadeOut();
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(innerWidth / 2, innerHeight / 2); }
   }
   function onResize() { if (state === 'waiting') tiles = null; }
 
-  intro.addEventListener('pointerup', function (e) { if (e.isPrimary) breakApart(e.clientX, e.clientY); });
-  if (skipBtn) skipBtn.addEventListener('click', skip);
+  intro.addEventListener('pointerup', function (e) { if (e.isPrimary) go(e.clientX, e.clientY); });
   document.addEventListener('keydown', onKey);
   addEventListener('resize', onResize);
   /* A page restored from the back/forward cache never shows the intro */

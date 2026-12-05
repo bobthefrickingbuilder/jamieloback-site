@@ -417,10 +417,9 @@ details.past summary:hover span{text-decoration:underline;text-underline-offset:
 .jl-404 p{color:var(--on-ink-muted);margin:18px auto 34px;max-width:34ch}
 
 /* ---------- Intro (front page only; intro.js). Hidden unless the head script set .intro-on ---------- */
-.jli,.jli-skip{display:none}
+.jli{display:none}
 .intro-on .jli{display:block;position:fixed;inset:0;z-index:1000;background:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;animation:intro-failsafe 0s 3s forwards}
-.intro-on .jli-skip{display:inline-flex;animation:intro-failsafe 0s 3s forwards}
-.jli.is-running,.jli-skip.is-running{animation:none}
+.jli.is-running{animation:none}
 @keyframes intro-failsafe{to{visibility:hidden;pointer-events:none}}
 /* The page under the intro waits; its own entrance starts as the tiles turn */
 .intro-on:not(.intro-out) main,.intro-on:not(.intro-out) main *,.intro-on:not(.intro-out) .jl-bar *{animation-play-state:paused!important}
@@ -433,9 +432,6 @@ details.past summary:hover span{text-decoration:underline;text-underline-offset:
 .jli-rule{display:block;justify-self:stretch;height:max(2px,.025em);background:var(--candle);margin:.42em -.2em;transform-origin:50% 50%}
 @media (max-width:640px),(max-aspect-ratio:4/5){.jli-logo{font-size:min(10vw,8vh)}}
 .jli-hint{position:absolute;inset-inline:0;bottom:max(40px,env(safe-area-inset-bottom));margin:0;text-align:center;font:600 12px/1 var(--font-label);letter-spacing:.24em;text-transform:uppercase;color:var(--on-ink-muted);opacity:0}
-.jli-skip{position:fixed;top:18px;right:var(--edge);z-index:1001;align-items:center;min-height:44px;padding:0 18px;background:transparent;color:var(--on-ink-muted);border:1px solid var(--on-ink-rule);font:600 11.5px/1 var(--font-label);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-.jli-skip:hover,.jli-skip:focus-visible{color:var(--on-ink);border-color:var(--candle)}
-.jli-skip:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
 .jli-tiles{position:absolute;inset:0;visibility:hidden}
 .jli.is-breaking{background:transparent;cursor:default}
 .jli.is-breaking>.jli-stage,.jli.is-breaking>.jli-hint{visibility:hidden}
