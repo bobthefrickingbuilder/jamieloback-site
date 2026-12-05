@@ -176,7 +176,7 @@
       if (!p.length) return '';
       return '<details class="past"><summary><i></i><span>Earlier this season</span></summary>' + byMonth(p, true) + '</details>';
     },
-    bio: function (d) { return d.bio.long.map(function (p, i) { return '<p' + (i ? '' : ' data-fill') + '>' + md(p) + '</p>'; }).join(''); },
+    bio: function (d) { return d.bio.long.map(function (p) { return '<p data-fill>' + md(p) + '</p>'; }).join(''); },
     bios: function (d) {
       return [['Short biography', [d.bio.short], 'short'], ['Long biography', d.bio.long, 'long']].map(function (b) {
         return '<div class="bio-card" data-reveal><div class="bio-card__head"><span class="label">' + b[0] + '</span>' +
