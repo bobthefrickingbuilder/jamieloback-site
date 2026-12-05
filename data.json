@@ -67,8 +67,8 @@
   },
 
   "premieres": {
-    "_help": "World premieres Jamie conducted. composers: the wall of names above the list; every composer whose music he has premiered, shown exactly in this order: Matthew Menard first (more premieres than anyone), then by first premiere: Mott 2013, Eatock 2017, Terrell and Green 2018; MacWilliams and Kahnemuyipour undated, so last. items: the few works shown in detail under 'Selected premieres'. Colin Eatock: Out of My Deeper Heart, CCC with cellist Erin Joyce, June 24 2017 (from colineatock.com). Timothy Mott's 2013 premiere has no row until its title is known.",
-    "composers": ["Matthew Menard", "Timothy Mott", "Colin Eatock", "Madox Terrell", "Emily Green", "Andrea MacWilliams", "Soroosh Kahnemuyipour"],
+    "_help": "World premieres Jamie conducted. composers: the wall of names above the list; every composer whose music he has premiered, shown exactly in this order: Matthew Menard, Soroosh Kahnemuyipour and Madox Terrell first, in that order (Matthew's call), then by first premiere: Mott 2013, Eatock 2017, Green 2018; MacWilliams undated, so last. items: the few works shown in detail under 'Selected premieres'. Colin Eatock: Out of My Deeper Heart, CCC with cellist Erin Joyce, June 24 2017 (from colineatock.com). Timothy Mott's 2013 premiere has no row until its title is known.",
+    "composers": ["Matthew Menard", "Soroosh Kahnemuyipour", "Madox Terrell", "Timothy Mott", "Colin Eatock", "Emily Green", "Andrea MacWilliams"],
     "items": [
       { "year": "2024", "composer": "Madox Terrell & Matthew Menard", "work": "Inferno", "detail": "On Dante's text · Ottawa Regional Youth Choir · Creation concert" },
       { "year": "2018", "composer": "Madox Terrell", "work": "Quoniam Iniquitates", "detail": "Capital Chamber Choir" },
