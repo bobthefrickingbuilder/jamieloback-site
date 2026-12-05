@@ -299,8 +299,6 @@ main{display:block}
 .recog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
 .recog li{padding:28px 28px 30px 0;border-top:1px solid var(--on-ink-rule);margin-right:28px}
 .recog__year{font:300 44px/1 var(--font-display);color:var(--candle);letter-spacing:-.02em}
-.recog__year:empty{height:44px;display:flex;align-items:flex-end}
-.recog__year:empty::before{content:"";width:36px;height:2px;background:var(--candle);margin-bottom:6px}
 .recog__text{font:400 21px/1.25 var(--font-display);margin:14px 0 8px}
 .recog__detail{font:500 12.5px/1.5 var(--font-label);letter-spacing:.06em;color:var(--on-ink-muted)}
 

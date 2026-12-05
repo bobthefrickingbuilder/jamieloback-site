@@ -56,14 +56,13 @@
   },
 
   "recognition": {
-    "_help": "Shown on Home (dark band) and About. year can be left empty (shown as a short gold line); Rideau Hall has none until the year is known.",
+    "_help": "Shown on Home (dark band) and About. Rideau Hall (Order of Canada) is left out at Matthew's request.",
     "items": [
       { "year": "2026", "text": "President's Leadership Award", "detail": "Choirs Ontario" },
       { "year": "2026", "text": "Featured choir, Podium, Victoria", "detail": "Capital Chamber Choir · Choral Canada" },
       { "year": "2025", "text": "Conductor, Ontario Youth Choir", "detail": "Choirs Ontario" },
       { "year": "2019", "text": "Second prize, mixed-voice adult choirs", "detail": "National Competition for Canadian Amateur Choirs · Capital Chamber Choir" },
-      { "year": "2018", "text": "Spotlight concerts, Podium, St. John's", "detail": "Capital Chamber Choir · Choral Canada" },
-      { "year": "", "text": "Invited to sing at Rideau Hall for Order of Canada recipients", "detail": "Capital Chamber Choir" }
+      { "year": "2018", "text": "Spotlight concerts, Podium, St. John's", "detail": "Capital Chamber Choir · Choral Canada" }
     ]
   },
 
