@@ -264,9 +264,6 @@ main{display:block}
 .album .lp .lp__sub{font-size:14.5px;line-height:1.4;color:var(--on-ink-muted);margin-top:4px}
 .lp__play{grid-area:play;width:54px;height:54px;border-radius:50%;border:1px solid var(--candle);background:transparent;color:var(--candle);display:grid;place-items:center;cursor:pointer;padding:0;transition:background var(--dur-hover) var(--ease),color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
 .lp__play svg{width:22px;height:22px;fill:currentColor;grid-area:1/1}
-.lp__i-play{transform:translateX(1px)}
-.lp__i-pause,.lp.is-playing .lp__i-play{display:none}
-.lp.is-playing .lp__i-pause{display:block}
 .lp__play:hover,.lp.is-playing .lp__play{background:var(--candle);color:var(--ink)}
 .lp__play:active{transform:scale(.96)}
 .lp__play:focus-visible{outline:2px solid var(--on-ink);outline-offset:3px}
@@ -294,7 +291,15 @@ main{display:block}
 /* Recognition band */
 .recog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
 .recog li{padding:28px 28px 30px 0;border-top:1px solid var(--on-ink-rule);margin-right:28px}
-.recog__year{font:300 44px/1 var(--font-display);color:var(--candle);letter-spacing:-.02em}
+.recog__year{font:300 44px/1.1 var(--font-display);color:var(--candle);letter-spacing:-.02em}
+/* 052 odometer: each digit spins one turn and settles, left to right */
+.odo{display:inline-flex}
+.reel{display:inline-grid;height:1.1em;overflow:hidden}
+.reel>*{grid-area:1/1}
+.reel__sz{visibility:hidden}
+.reel__strip{justify-self:center;display:flex;flex-direction:column;align-items:center;transform:translateY(calc(var(--d) * -1.1em));transition:transform 1.9s cubic-bezier(.2,.75,.15,1) calc(var(--n,0) * 90ms + var(--i) * 110ms + .2s)}
+.reel__strip span{height:1.1em}
+.recog.is-in .reel__strip{transform:translateY(calc((var(--d) + 10) * -1.1em))}
 .recog__text{font:400 21px/1.25 var(--font-display);margin:14px 0 8px}
 .recog__detail{font:500 12.5px/1.5 var(--font-label);letter-spacing:.06em;color:var(--on-ink-muted)}
 /* Honours band: a low candle glow, and a short gold rule that draws in above each honour */
@@ -523,3 +528,74 @@ details.past summary:hover span{text-decoration:underline;text-underline-offset:
 .jli-card{position:absolute;inset:0;transform-style:preserve-3d}
 .jli-face{position:absolute;inset:-.5px;overflow:hidden;background:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .jli-stage--slice{inset:auto}
+
+/* ---------- Effects from the webassets library ---------- */
+/* 007 text fill on scroll */
+.fill .fw{opacity:.2;transition:opacity .3s}
+.fill .fw.lit{opacity:1}
+
+/* 048 drawn J|L mark in the dividers (the tab icon's strokes) */
+.mark{height:34px;width:auto;overflow:visible}
+.mark path{fill:none;stroke:currentColor;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1}
+.mark .mark__rule{stroke-width:1.8;opacity:.75}
+.divider.is-in .mark path{animation:mark-draw .8s var(--ease) forwards}
+.divider.is-in .mark__rule{animation-duration:.7s}
+.divider.is-in .mark__j{animation-delay:.35s;animation-duration:1s}
+.divider.is-in .mark__l{animation-delay:.75s}
+@keyframes mark-draw{to{stroke-dashoffset:0}}
+.divider::before,.divider::after{transform:scaleX(0);transition:transform 1.3s var(--ease) .15s}
+.divider::before{transform-origin:right}
+.divider::after{transform-origin:left}
+.divider.is-in::before,.divider.is-in::after{transform:none}
+
+/* 088 floating labels, underline that grows from the left */
+.field:not(.field--fixed){position:relative;display:block;padding-top:22px}
+.field:not(.field--fixed) label{position:absolute;left:0;top:0;transform-origin:left top;transform:translateY(33px) scale(1.18);transition:transform .32s var(--ease),color .25s;pointer-events:none}
+.field.field--box:not(.field--fixed) label{transform:translate(17px,38px) scale(1.18)}
+.field:not(.field--fixed) :is(input,textarea):focus + label,.field:not(.field--fixed) :is(input,textarea):not(:placeholder-shown) + label{transform:none}
+.field:not(.field--fixed) input:focus{box-shadow:none}
+.field:not(.field--fixed):not(.field--box)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.field:not(.field--fixed):focus-within::after{transform:none}
+.field.is-bad::after{background:var(--ember)}
+
+/* 076 send button: sending spinner, then a tick that draws */
+.cform__send{display:inline-grid;place-items:center;min-width:13em}
+.cform__send>*{grid-area:1/1;transition:opacity .2s}
+.cform__spin,.cform__ok{opacity:0}
+.cform__spin{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(244,239,233,.3);border-top-color:var(--plaster);animation:cf-spin .8s linear infinite}
+.cform__ok{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cform__ok path{stroke-dasharray:1;stroke-dashoffset:1}
+.cform__send.is-loading .cform__send-l,.cform__send.is-ok .cform__send-l{opacity:0}
+.cform__send.is-loading .cform__spin{opacity:1}
+.cform__send.is-ok .cform__ok{opacity:1}
+.cform__send.is-ok .cform__ok path{animation:cf-draw .45s .1s ease-out forwards}
+.btn--solid.is-loading,.btn--solid.is-ok{opacity:1;cursor:progress;background:var(--ink);border-color:var(--ink);color:var(--plaster)}
+.cform__send.is-shake{animation:cf-shake .45s}
+@keyframes cf-spin{to{transform:rotate(360deg)}}
+@keyframes cf-draw{to{stroke-dashoffset:0}}
+@keyframes cf-shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* 239 smooth open and close for "Earlier this season" */
+details.past{interpolate-size:allow-keywords}
+details.past::details-content{block-size:0;overflow:hidden;transition:block-size .6s var(--ease),content-visibility .6s allow-discrete}
+details.past[open]::details-content{block-size:auto}
+
+/* 136 curtain wipe on the Photos page */
+.ph-grid>button{position:relative;background:transparent}
+.ph-grid>button::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.ph-grid>button img{opacity:0}
+.ph-grid>button.is-in::after{animation:ph-wipe 1.1s cubic-bezier(.77,0,.18,1) var(--delay,0s) forwards}
+.ph-grid>button.is-in img{animation:ph-show 0s calc(var(--delay,0s) + .55s) forwards}
+@keyframes ph-wipe{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.1%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes ph-show{to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .reel__strip{transition:none}
+  .mark path{stroke-dashoffset:0;animation:none!important}
+  .divider::before,.divider::after{transform:none;transition:none}
+  .ph-grid>button img{opacity:1;animation:none!important}
+  .ph-grid>button::after{display:none}
+  details.past::details-content{transition:none}
+  .field label,.field::after{transition:none}
+  .cform__send.is-shake{animation:none}
+}
