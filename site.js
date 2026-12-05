@@ -195,13 +195,13 @@
     },
     photoIndex: function (d) {
       return '<ol class="ph-index">' + d.photos.groups.map(function (g, i) {
-        return '<li><a href="#set-' + (i + 1) + '"><span>' + String(i + 1).padStart(2, '0') + '</span><b>' + esc(g.title) + '</b><em>' + esc(g.date) + '</em></a></li>';
+        return '<li><a href="#set-' + (i + 1) + '"><span>' + String(i + 1).padStart(2, '0') + '</span><b>' + esc(g.title) + '</b>' + (g.date ? '<em>' + esc(g.date) + '</em>' : '') + '</a></li>';
       }).join('') + '<li><a href="#press"><span>' + String(d.photos.groups.length + 1).padStart(2, '0') + '</span><b>Press photos</b><em>Download</em></a></li></ol>';
     },
     photoGroups: function (d) {
       var n = 0;
       return d.photos.groups.map(function (g, i) {
-        return '<section class="ph-group" id="set-' + (i + 1) + '"><div class="ph-group__head" data-reveal><span>' + String(i + 1).padStart(2, '0') + '</span><h2>' + esc(g.title) + '</h2><em>' + esc(g.date) + '</em></div>' +
+        return '<section class="ph-group" id="set-' + (i + 1) + '"><div class="ph-group__head" data-reveal><span>' + String(i + 1).padStart(2, '0') + '</span><h2>' + esc(g.title) + '</h2>' + (g.date ? '<em>' + esc(g.date) + '</em>' : '') + '</div>' +
           '<div class="ph-grid">' + g.keys.map(function (k) {
             var p = d.photos.items[k], idx = n++;
             return '<button type="button" data-lb="' + idx + '" data-key="' + k + '" aria-label="View larger: ' + esc(p.alt) + '"><img src="' + img(k) + '" alt="' + esc(p.alt) + '" width="760" height="' + Math.round(760 * p.h / p.w) + '" loading="lazy"></button>';

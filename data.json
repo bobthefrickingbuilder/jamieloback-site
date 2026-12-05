@@ -140,7 +140,7 @@
   },
 
   "photos": {
-    "_help": "All photos by Curtis Perry, cleared for use. Files: images/<key>-full.jpg (long side 1800) and images/<key>-thumb.jpg (760). w/h are the full size. focal is CSS object-position. groups are the Photos page sections; lead is the photo shown beside the index. press marks photos offered for download. The two family photos (7551, 7594) are deliberately not exported.",
+    "_help": "All photos by Curtis Perry, cleared for use. Files: images/<key>-full.jpg (long side 1800) and images/<key>-thumb.jpg (760). w/h are the full size. focal is CSS object-position. groups are the Photos page sections, with Press photos after them; no dates, at Matthew's request (date is optional and shows only if given). press marks photos offered for download. The two family photos (7551, 7594) are deliberately not exported.",
     "credit": "Curtis Perry",
     "items": {
       "1284": { "w": 1440, "h": 1800, "focal": "45% 25%", "alt": "Jamie Loback in a red scarf, leading a rehearsal beside a grand piano" },
@@ -159,10 +159,8 @@
       "9289": { "w": 1800, "h": 1200, "focal": "70% 40%", "alt": "Jamie Loback conducting singers at close range" }
     },
     "groups": [
-      { "title": "In concert", "date": "November 2025", "lead": "3686", "keys": ["3686", "3684", "3705", "2224", "6813", "6820"] },
-      { "title": "In rehearsal", "date": "May 2026", "lead": "9289", "keys": ["9289", "7691", "8234", "7694"] },
-      { "title": "In rehearsal", "date": "April 2026", "lead": "7395", "keys": ["7395", "7397", "7344"] },
-      { "title": "In rehearsal", "date": "January 2026", "lead": "1284", "keys": ["1284"] }
+      { "title": "In concert", "keys": ["3686", "3684", "3705", "2224", "6813", "6820"] },
+      { "title": "In rehearsal", "keys": ["9289", "7691", "8234", "7694", "7395", "7397", "7344", "1284"] }
     ],
     "press": ["3686", "3684", "3705", "2224", "7691", "8234"]
   },
