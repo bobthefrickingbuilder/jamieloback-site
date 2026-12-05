@@ -601,7 +601,7 @@
   if (/[?&]shot(&|=|$)/.test(location.search)) {
     reduced = true;
     var st = document.createElement('style');
-    st.textContent = '[data-reveal],[data-stagger]>*{opacity:1!important;transform:none!important;transition:none!important}.blur-in .w,.cl,.cl img{clip-path:none!important;animation:none!important;opacity:1!important;filter:none!important;transform:none!important}' + '.jl-bar{position:absolute}.reel__strip{transition:none!important}.ph-grid img{opacity:1!important;animation:none!important}.ph-grid button::after{display:none}.divider path{stroke-dashoffset:0!important;animation:none!important}.divider::before,.divider::after{transform:none!important}';
+    st.textContent = '[data-reveal],[data-stagger]>*{opacity:1!important;transform:none!important;transition:none!important}.blur-in .w,.cl,.cl img{clip-path:none!important;animation:none!important;opacity:1!important;filter:none!important;transform:none!important}' + '.jl-bar{position:absolute}.reel__strip{transition:none!important}.ph-grid img{-webkit-mask-image:none!important;mask-image:none!important;animation:none!important}.divider path{stroke-dashoffset:0!important;animation:none!important}.divider::before,.divider::after{transform:none!important}';
     document.head.appendChild(st);
   }
 
