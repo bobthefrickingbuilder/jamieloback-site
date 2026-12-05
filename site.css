@@ -231,13 +231,11 @@ main{display:block}
 
 /* New music: premieres + recording */
 .newmusic{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px)}
-/* Composer wall: everyone whose music he has premiered, A to Z by surname, in a ruled grid */
+/* Composer wall: everyone whose music he has premiered, in the order given in data.json, in a ruled grid */
 .cwall{margin:0 0 clamp(56px,7vw,100px)}
 .cwall__head{margin:0 0 18px}
 .cwall__names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));column-gap:clamp(24px,3vw,48px);border-bottom:1px solid var(--rule)}
-.cwall__names li{border-top:1px solid var(--rule);padding:18px 0 20px;font:400 clamp(22px,1.9vw,28px)/1.2 var(--font-display);letter-spacing:-.01em;margin-bottom:-1px}
-.cwall__names span{font-weight:300;color:var(--muted)}
-.cwall__names b{font-weight:420}
+.cwall__names li{border-top:1px solid var(--rule);padding:18px 0 20px;font:350 clamp(22px,1.9vw,28px)/1.2 var(--font-display);letter-spacing:-.01em;margin-bottom:-1px}
 .plist__head{display:block;margin-bottom:16px}
 .plist{list-style:none;margin:0;padding:0}
 .plist li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:20px 0;border-top:1px solid var(--rule)}

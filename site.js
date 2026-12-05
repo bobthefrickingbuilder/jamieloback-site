@@ -116,12 +116,7 @@
       var c = d.premieres.composers || [];
       if (!c.length) return '';
       return '<div class="cwall"><p class="cwall__head label" data-reveal>Premiered under his baton</p>' +
-        '<ul class="cwall__names" data-stagger>' + c.map(function (n) {
-          var w = String(n).trim().split(/\s+/), last = w.pop();
-          return { first: w.join(' '), last: last };
-        }).sort(function (a, b) { return a.last.localeCompare(b.last) || a.first.localeCompare(b.first); }).map(function (n) {
-          return '<li>' + (n.first ? '<span>' + esc(n.first) + '</span> ' : '') + '<b>' + esc(n.last) + '</b></li>';
-        }).join('') + '</ul></div>';
+        '<ul class="cwall__names" data-stagger>' + c.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
     },
     premieres: function (d) {
       return '<span class="label plist__head">Selected premieres</span><ol class="plist" data-stagger>' + d.premieres.items.map(function (p) {
