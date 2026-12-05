@@ -401,6 +401,50 @@
     } else load();
   }
 
+  /* Contact form: sends through FormSubmit's AJAX endpoint (address in data.json form.to) */
+  function contactForm(d) {
+    var f = $('[data-form]'); if (!f) return;
+    var cfg = d.form || {}, status = $('.cform__status', f), btn = $('button[type=submit]', f);
+    function say(msg, bad) { status.textContent = msg; status.classList.toggle('is-bad', !!bad); }
+    f.addEventListener('input', function (e) {
+      var fl = e.target.closest('.field');
+      if (fl && fl.classList.contains('is-bad') && e.target.checkValidity()) fl.classList.remove('is-bad');
+      if (!$('.field.is-bad', f) && status.classList.contains('is-bad')) say('');
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.elements._honey.value) return;
+      var bad = $all('[required]', f).filter(function (el) { return !el.checkValidity(); });
+      $all('.field', f).forEach(function (x) { x.classList.remove('is-bad'); });
+      bad.forEach(function (el) { el.closest('.field').classList.add('is-bad'); });
+      if (bad.length) {
+        bad[0].focus();
+        say(bad[0].type === 'email' && bad[0].value ? 'That email address looks incomplete.' : 'Name, email and message are all needed.', true);
+        return;
+      }
+      if (!cfg.to) { say('The form isn\'t connected yet. Please try again later.', true); return; }
+      btn.disabled = true; f.classList.add('is-sending'); say('Sending…');
+      fetch('https://formsubmit.co/ajax/' + encodeURIComponent(cfg.to), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: f.elements['name'].value.trim(), email: f.elements.email.value.trim(), topic: f.elements.topic.value, message: f.elements.message.value.trim(),
+          _subject: (cfg.subject || 'Message') + ': ' + f.elements.topic.value, _replyto: f.elements.email.value.trim(), _template: 'table', _captcha: 'false'
+        })
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw j; return j; }); })
+        .then(function () {
+          var who = f.elements['name'].value.trim().split(/\s+/)[0];
+          f.classList.remove('is-sending'); f.classList.add('is-sent');
+          f.innerHTML = '<div class="cform__done" tabindex="-1"><span class="label">Sent</span><p>Thank you, ' + esc(who) + '. Your message is on its way to Jamie.</p></div>';
+          $('.cform__done', f).focus();
+        })
+        .catch(function () {
+          btn.disabled = false; f.classList.remove('is-sending');
+          say('That didn\'t go through. Please try again in a moment.', true);
+        });
+    });
+  }
+
   function jumpButton() {
     var j = $('.jump'), idx = $('.ph-index'); if (!j || !idx) return;
     addEventListener('scroll', function () { j.classList.toggle('on', idx.getBoundingClientRect().bottom < 0); }, { passive: true });
@@ -480,6 +524,6 @@
   fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     hosts.forEach(function (h) { var fn = T[h.getAttribute('data-render')]; if (fn) h.innerHTML = fn(d); });
     $all('[data-hide-empty]').forEach(function (s) { var h = $('[data-render]', s); if (h && !h.innerHTML.trim()) s.hidden = true; });
-    revealAll(); collage(); hoverList(); player(); timeline(); lightbox(d); jumpButton(); bindCopy(d); arriveHash();
+    revealAll(); collage(); hoverList(); player(); timeline(); lightbox(d); jumpButton(); contactForm(d); bindCopy(d); arriveHash();
   }).catch(function () { revealAll(); arriveHash(); });
 })();

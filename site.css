@@ -423,6 +423,35 @@ details.past summary:hover span{text-decoration:underline;text-underline-offset:
 @media (max-width:700px){.lb__pv,.lb__nx{top:auto;bottom:16px}}
 
 /* ---------- Contact ---------- */
+/* Contact form */
+.cform{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:clamp(24px,4vw,52px);margin-bottom:clamp(70px,9vw,130px)}
+.cform__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.6vw,34px) clamp(20px,3vw,40px)}
+.field{display:flex;flex-direction:column;gap:10px;min-width:0}
+.field--wide{grid-column:1/-1}
+.field label{font:600 11.5px/1 var(--font-label);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;font:400 19px/1.45 var(--font-body);color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:8px 0 10px;transition:border-color var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease)}
+.field textarea{resize:vertical;min-height:150px;border:1px solid var(--rule);padding:14px 16px}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--muted)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.field textarea:focus{box-shadow:inset 0 0 0 1px var(--ink)}
+.field__select{position:relative}
+.field__select select{-webkit-appearance:none;appearance:none;padding-right:28px;cursor:pointer}
+.field__select::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--text);border-bottom:1.5px solid var(--text);transform:translateY(-75%) rotate(45deg);pointer-events:none}
+/* errors: ember plus a thicker line and a marker, not colour alone */
+.field.is-bad label{color:var(--ember)}
+.field.is-bad label::after{content:" · needed";letter-spacing:.12em}
+.field.is-bad input,.field.is-bad textarea{border-color:var(--ember);border-bottom-width:2px}
+.cform__foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(28px,3vw,40px)}
+.btn--solid{background:var(--ink);color:var(--plaster);border-color:var(--ink);padding:16px 28px}
+.btn--solid:hover,.btn--solid:focus-visible{background:var(--ember);border-color:var(--ember);color:#fff}
+.btn--solid:disabled{opacity:.55;cursor:progress}
+.cform__status{margin:0;font-size:16.5px;color:var(--muted)}
+.cform__status.is-bad{color:var(--ember)}
+.cform__status.is-bad::before{content:"! ";font-weight:600}
+.cform__done{outline:none;padding:clamp(10px,2vw,30px) 0}
+.cform__done p{font:300 clamp(26px,3vw,40px)/1.2 var(--font-display);margin:14px 0 0;max-width:24ch}
+.cform-orgs{margin-bottom:clamp(20px,3vw,40px)}
+@media (max-width:640px){.cform__grid{grid-template-columns:1fr}}
 .contacts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .contacts li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:10px 40px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--rule)}
 .contacts h3{font-size:clamp(24px,2.4vw,32px);font-weight:350}

@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="site.css?v=21">
+<link rel="stylesheet" href="site.css?v=22">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,9 +29,45 @@
   <header class="phead">
     <span class="label" data-reveal>Get in touch</span>
     <h1 class="blur-in">Contact</h1>
-    <p data-reveal>For concerts, auditions and bookings, contact the ensembles directly. Press photos and biographies are on the <a class="tlink" href="photos.html#press">Photos</a> and <a class="tlink" href="about.html#bios">About</a> pages.</p>
+    <p data-reveal>Write to Jamie here. For concerts and auditions, contact the ensembles directly. Press photos and biographies are on the <a class="tlink" href="photos.html#press">Photos</a> and <a class="tlink" href="about.html#bios">About</a> pages.</p>
   </header>
-  <div data-render="contacts"></div>
+
+  <form class="cform" data-form data-reveal novalidate>
+    <div class="cform__grid">
+      <div class="field">
+        <label for="cf-name">Name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field field--wide">
+        <label for="cf-topic">About</label>
+        <div class="field__select">
+          <select id="cf-topic" name="topic">
+            <option>Booking or engagement</option>
+            <option>Press or interview</option>
+            <option>Something else</option>
+          </select>
+        </div>
+      </div>
+      <div class="field field--wide">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="7" required></textarea>
+      </div>
+    </div>
+    <input class="visually-hidden" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="cform__foot">
+      <button class="btn btn--solid" type="submit">Send message</button>
+      <p class="cform__status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <section class="cform-orgs">
+    <div class="sec-head" data-reveal><span class="label">Concerts and auditions</span><h2 class="h-sec">The <em>ensembles</em></h2><span class="sec-head__rule"></span></div>
+    <div data-render="contacts"></div>
+  </section>
 </div>
 <div class="divider" aria-hidden="true"><span class="mono">J<i></i>L</span></div>
 </main>
@@ -50,6 +86,6 @@
     </div>
   </div>
 </footer>
-<script src="site.js?v=21" defer></script>
+<script src="site.js?v=22" defer></script>
 </body>
 </html>
