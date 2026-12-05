@@ -176,7 +176,7 @@
       if (!p.length) return '';
       return '<details class="past"><summary><i></i><span>Earlier this season</span></summary>' + byMonth(p, true) + '</details>';
     },
-    bio: function (d) { return d.bio.long.map(function (p) { return '<p data-fill>' + md(p) + '</p>'; }).join(''); },
+    bio: function (d) { return d.bio.long.map(function (p) { return '<p>' + md(p) + '</p>'; }).join(''); },
     bios: function (d) {
       return [['Short biography', [d.bio.short], 'short'], ['Long biography', d.bio.long, 'long']].map(function (b) {
         return '<div class="bio-card" data-reveal><div class="bio-card__head"><span class="label">' + b[0] + '</span>' +
@@ -225,7 +225,9 @@
   };
 
   /* ---------- Behaviour ---------- */
-  /* 007 text fill: words go from faint to full ink as the passage moves up the screen */
+  /* 007 text fill: words go from faint to full ink as the passage moves up the screen. Each
+     [data-fill] block (the whole bio, or one quote) is one run of words with a single reading
+     line at 75% of the screen height, so only one place is ever part-lit. */
   function fillText() {
     var els = $all('.quote p, [data-fill]');
     if (!els.length || reduced || /[?&]shot/.test(location.search)) return;
@@ -245,10 +247,10 @@
     var queued = false;
     function update() {
       queued = false;
-      var vh = innerHeight, from = vh * .92, to = vh * .42;
+      var line = innerHeight * .75;
       items.forEach(function (it) {
         var r = it.el.getBoundingClientRect();
-        var p = Math.max(0, Math.min(1, (from - r.top) / (from - to + r.height * .6)));
+        var p = Math.max(0, Math.min(1, (line - r.top) / r.height));
         var lit = Math.round(p * it.words.length);
         it.words.forEach(function (w, i) { w.classList.toggle('lit', i < lit); });
       });
