@@ -67,7 +67,7 @@
   },
 
   "premieres": {
-    "_help": "World premieres Jamie conducted. composers: the wall of names above the list; add every composer whose music he has premiered, in any order (it is shown as written). items: the few works shown in detail under 'Selected premieres'. Colin Eatock: Out of My Deeper Heart, CCC with cellist Erin Joyce, June 24 2017 (from colineatock.com). Timothy Mott's 2013 premiere has no row until its title is known.",
+    "_help": "World premieres Jamie conducted. composers: the wall of names above the list; add every composer whose music he has premiered, in any order (shown A to Z by surname; the last word of each name counts as the surname). items: the few works shown in detail under 'Selected premieres'. Colin Eatock: Out of My Deeper Heart, CCC with cellist Erin Joyce, June 24 2017 (from colineatock.com). Timothy Mott's 2013 premiere has no row until its title is known.",
     "composers": ["Madox Terrell", "Emily Green", "Colin Eatock", "Matthew Menard", "Timothy Mott", "Soroosh Kahnemuyipour", "Andrea MacWilliams"],
     "items": [
       { "year": "2024", "composer": "Madox Terrell & Matthew Menard", "work": "Inferno", "detail": "On Dante's text · Ottawa Regional Youth Choir · Creation concert" },
