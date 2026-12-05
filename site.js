@@ -5,6 +5,10 @@
    136 block reveal, 239 smooth accordion. */
 (function () {
   'use strict';
+  /* Pages are built after load, so the browser's own scroll restore lands mid-page on a refresh
+     or a reopened tab. Always start at the top unless the address has a #section. */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) scrollTo(0, 0);
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -286,10 +290,22 @@
     }
     addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(upd); ticking = true; } }, { passive: true });
     upd();
-    if (btn) btn.addEventListener('click', function () {
-      var o = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', o); nav.classList.toggle('is-open', o);
-    });
+    /* Phone menu: full screen, links rise in one after another, page scroll locked while open */
+    var label = btn && btn.firstChild, shut;
+    $all('a', nav).forEach(function (a, i) { a.style.setProperty('--i', i); });
+    function menu(o) {
+      clearTimeout(shut);
+      btn.setAttribute('aria-expanded', o);
+      if (label && label.nodeType === 3) label.nodeValue = o ? 'Close' : 'Menu';
+      document.documentElement.style.overflow = o ? 'hidden' : '';
+      if (o) { bar.classList.remove('is-hidden'); bar.classList.add('is-menu'); requestAnimationFrame(function () { nav.classList.add('is-open'); }); }
+      else { nav.classList.remove('is-open'); shut = setTimeout(function () { bar.classList.remove('is-menu'); }, reduced ? 0 : 500); }
+    }
+    if (btn) {
+      btn.addEventListener('click', function () { menu(btn.getAttribute('aria-expanded') !== 'true'); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a') && btn.getAttribute('aria-expanded') === 'true') menu(false); });
+      addEventListener('resize', function () { if (innerWidth > 820 && btn.getAttribute('aria-expanded') === 'true') menu(false); });
+    }
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn && btn.getAttribute('aria-expanded') === 'true') { btn.click(); btn.focus(); } });
   }
 
