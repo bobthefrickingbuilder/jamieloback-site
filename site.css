@@ -599,3 +599,9 @@ details.past[open]::details-content{block-size:auto}
   .field label,.field::after{transition:none}
   .cform__send.is-shake{animation:none}
 }
+
+/* Touch screens: roomier tap targets for the small buttons and the player's Spotify link */
+@media (pointer:coarse){
+  .btn--quiet{min-height:40px;padding:11px 16px}
+  .lp__src{padding:12px 0 6px;margin-top:-10px}
+}
