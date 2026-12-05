@@ -149,7 +149,8 @@ main{display:block}
    (4:5 portrait beside a 3:2 landscape over a 4:5 portrait), so nothing is zoomed. */
 .jl-land{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--ink);color:var(--on-ink);overflow:hidden;--pad:clamp(20px,3vw,44px);--gap:clamp(8px,.9vw,14px)}
 .jl-land canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.jl-land__panel{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(28px,4.5vw,64px) clamp(24px,4vw,64px)}
+.jl-land__panel{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;gap:40px;padding:clamp(28px,4.5vw,64px) clamp(24px,4vw,64px)}
+.jl-land__panel>div:nth-child(2){margin-block:auto}
 .jl-land__top{display:flex;align-items:center;gap:14px;color:var(--candle)}
 .jl-land__top .label{color:var(--candle)}
 .jl-land h1{font-size:clamp(56px,7.6vw,140px);font-weight:300;line-height:.9;letter-spacing:-.035em;margin:0 0 .3em}
@@ -162,7 +163,6 @@ main{display:block}
 .jl-land__enter:hover span,.jl-land__enter:focus-visible span{width:74px}
 .jl-land__fade{opacity:0;animation:jl-fade 1.2s var(--ease) 1.4s forwards}
 @keyframes jl-fade{to{opacity:1}}
-.jl-land__foot{font:500 11px/1.4 var(--font-label);letter-spacing:.14em;text-transform:uppercase;color:var(--on-ink-muted);margin:0}
 .mosaic{position:relative;display:grid;grid-template-columns:1.533fr 1fr;gap:var(--gap);width:min(62vw,calc((100svh - 2 * var(--pad)) * 1.32));padding:var(--pad) var(--pad) var(--pad) 0}
 .mosaic__col{display:grid;grid-template-rows:auto 1fr;gap:var(--gap);min-height:0}
 .mosaic__col figure:last-child{min-height:0}
