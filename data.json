@@ -66,13 +66,8 @@
   },
 
   "premieres": {
-    "_help": "World premieres Jamie conducted. composers: the wall of names above the list; every composer whose music he has premiered, shown exactly in this order: Matthew Menard, Soroosh Kahnemuyipour and Madox Terrell first, in that order (Matthew's call), then by first premiere: Mott 2013, Eatock 2017, Green 2018; MacWilliams undated, so last. items: the few works shown in detail under 'Selected premieres'. Colin Eatock: Out of My Deeper Heart, CCC with cellist Erin Joyce, June 24 2017 (from colineatock.com). Timothy Mott's 2013 premiere has no row until its title is known.",
-    "composers": ["Matthew Menard", "Soroosh Kahnemuyipour", "Madox Terrell", "Timothy Mott", "Colin Eatock", "Emily Green", "Andrea MacWilliams"],
-    "items": [
-      { "year": "2024", "composer": "Madox Terrell & Matthew Menard", "work": "Inferno", "detail": "On Dante's text · Ottawa Regional Youth Choir · Creation concert" },
-      { "year": "2018", "composer": "Madox Terrell", "work": "Quoniam Iniquitates", "detail": "Capital Chamber Choir" },
-      { "year": "2018", "composer": "Emily Green", "work": "In Flanders Fields", "detail": "Capital Chamber Choir" }
-    ]
+    "_help": "World premieres Jamie conducted. composers: the wall of names; every composer whose music he has premiered, shown exactly in this order: Matthew Menard, Soroosh Kahnemuyipour and Madox Terrell first, in that order (Matthew's call), then by first premiere: Mott 2013, Eatock 2017, Green 2018; MacWilliams undated, so last. The 'Selected premieres' list was taken off the page at Matthew's request (Dec 2026) and replaced by the track list; for reference it held Terrell & Menard, Inferno (ORYC, Creation concert, May 5 2024), Terrell, Quoniam Iniquitates (CCC, 2018) and Green, In Flanders Fields (CCC, 2018). Colin Eatock: Out of My Deeper Heart, CCC with cellist Erin Joyce, June 24 2017 (from colineatock.com).",
+    "composers": ["Matthew Menard", "Soroosh Kahnemuyipour", "Madox Terrell", "Timothy Mott", "Colin Eatock", "Emily Green", "Andrea MacWilliams"]
   },
 
   "recording": {
@@ -84,9 +79,13 @@
           { "label": "Apple Music", "url": "https://itunes.apple.com/ca/album/the-delight-of-paradise/id1228240031" },
           { "label": "Spotify", "url": "https://open.spotify.com/album/28uPRYPiJCi98f9DiZ55yz" }
         ],
-        "listen": { "_help": "The player in the album card. spotify is the track id from the track's Spotify link. length is shown until Spotify reports the real one.",
-          "label": "First movement", "title": "My Heart Was Cloven", "sub": "Delight of Paradise, I",
-          "spotify": "57TcIrRzlfNBqfTYB1y0WF", "length": "8:31", "art": "images/delight-of-paradise.jpg" } }
+        "listen": { "_help": "The player in the album card and the track list beside it (where the premieres list used to be). The first track loads in the player; picking another swaps it in. n is the album track number. spotify is the track id from the track's Spotify link. length is shown until Spotify reports the real one.",
+          "art": "images/delight-of-paradise.jpg",
+          "tracks": [
+            { "n": "01", "label": "First movement", "title": "My Heart Was Cloven", "sub": "Delight of Paradise, I", "spotify": "57TcIrRzlfNBqfTYB1y0WF", "length": "8:31" },
+            { "n": "06", "label": "Sixth movement", "title": "Behold! All Thy Servants Are Fair", "sub": "Delight of Paradise, VI", "spotify": "5HmMiN4i2d4MXUQzXXc9Km", "length": "3:11" },
+            { "n": "10", "label": "From the album", "title": "In Paradisum", "sub": "The Delight of Paradise", "spotify": "5olj0DtPHUbG7SGixm52QV", "length": "3:54" }
+          ] } }
     ]
   },
 

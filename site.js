@@ -22,15 +22,15 @@
   function ext(url, label, cls) { return '<a class="' + (cls || 'btn btn--quiet') + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '</a>'; }
   /* Recording player: our own controls over a Spotify embed (see player()) */
   function listen(l) {
-    var id = esc(l.spotify);
-    return '<div class="lp" data-player data-uri="spotify:track:' + id + '" data-title="' + esc(l.title) + '">' +
+    var t = l.tracks[0], id = esc(t.spotify);
+    return '<div class="lp" data-player data-uri="spotify:track:' + id + '" data-title="' + esc(t.title) + '">' +
       '<img class="lp__art" src="' + esc(l.art) + '" alt="" width="72" height="72" loading="lazy">' +
-      '<div class="lp__meta"><span class="lp__label">' + esc(l.label) + '</span><p class="lp__title"><cite>' + esc(l.title) + '</cite></p><p class="lp__sub">' + esc(l.sub) + '</p></div>' +
-      '<button class="lp__play" type="button" aria-label="Play ' + esc(l.title) + '">' +
+      '<div class="lp__meta" aria-live="polite"><span class="lp__label">' + esc(t.label) + '</span><p class="lp__title"><cite>' + esc(t.title) + '</cite></p><p class="lp__sub">' + esc(t.sub) + '</p></div>' +
+      '<button class="lp__play" type="button" aria-label="Play ' + esc(t.title) + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON_PLAY + '"/></svg></button>' +
       '<div class="lp__bar"><span class="lp__t" data-pos>0:00</span>' +
-        '<input type="range" min="0" max="' + secs(l.length) + '" step="1" value="0" aria-label="Position in ' + esc(l.title) + '">' +
-        '<span class="lp__t" data-dur>' + esc(l.length) + '</span></div>' +
+        '<input type="range" min="0" max="' + secs(t.length) + '" step="1" value="0" aria-label="Position in ' + esc(t.title) + '">' +
+        '<span class="lp__t" data-dur>' + esc(t.length) + '</span></div>' +
       '<a class="lp__src" href="https://open.spotify.com/track/' + id + '" target="_blank" rel="noopener">Spotify</a>' +
       '<div class="lp__embed" aria-hidden="true"><div></div></div></div>';
   }
@@ -146,10 +146,13 @@
       return '<div class="cwall"><p class="cwall__head label" data-reveal>Premiered under his baton</p>' +
         '<ul class="cwall__names" data-stagger>' + c.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
     },
-    premieres: function (d) {
-      return '<span class="label plist__head">Selected premieres</span><ol class="plist" data-stagger>' + d.premieres.items.map(function (p) {
-        return '<li><span class="plist__year">' + esc(p.year) + '</span><span class="plist__work"><cite>' + esc(p.work) + '</cite></span>' +
-          '<span class="plist__who"><b>' + esc(p.composer) + '</b> · ' + esc(p.detail) + '</span></li>';
+    tracks: function (d) {
+      var r = d.recording.items[0], l = r && r.listen;
+      if (!l || !l.tracks) return '';
+      return '<span class="label plist__head">Listen · <cite>' + esc(r.title) + '</cite></span><ol class="tlist" data-stagger>' + l.tracks.map(function (t, i) {
+        return '<li><button type="button" class="tlist__btn' + (i ? '' : ' is-current') + '" data-track="' + i + '"' + (i ? '' : ' aria-current="true"') + '>' +
+          '<span class="tlist__n">' + esc(t.n) + '</span><span class="tlist__title"><cite>' + esc(t.title) + '</cite></span>' +
+          '<span class="tlist__len">' + esc(t.length) + '</span><span class="tlist__sub">' + esc(t.sub) + '</span></button></li>';
       }).join('') + '</ol>';
     },
     recording: function (d) {
@@ -427,21 +430,24 @@
      Spotify in this browser, a preview otherwise); it sits out of sight under our controls,
      which drive it through Spotify's iFrame API. The API loads when the player comes near
      the screen. If it can't load, Play opens the track on Spotify instead. */
-  function player() {
+  function player(d) {
     var el = $('[data-player]'); if (!el) return;
     var btn = $('.lp__play', el), range = $('input', el), posEl = $('[data-pos]', el), durEl = $('[data-dur]', el);
-    var title = el.getAttribute('data-title'), url = $('.lp__src', el).href;
+    var src = $('.lp__src', el), title = el.getAttribute('data-title'), url = src.href;
+    var r = d && d.recording && d.recording.items[0], tracks = (r && r.listen && r.listen.tracks) || [];
+    var rows = $all('[data-track]');
     var ctl = null, ready = false, want = false, failed = false, loading = false, dragging = false;
-    var d = +range.max, p = 0;
+    var dur = +range.max, p = 0;
     function paint() {
-      range.style.setProperty('--p', (d ? Math.min(100, p / d * 100) : 0) + '%');
+      range.style.setProperty('--p', (dur ? Math.min(100, p / dur * 100) : 0) + '%');
       if (!dragging) { range.value = p; posEl.textContent = mmss(p); }
-      durEl.textContent = mmss(d);
+      durEl.textContent = mmss(dur);
     }
     var icon = $('.lp__play path', el);
     function playing(on) {
       if (on !== el.classList.contains('is-playing')) morph(icon, on ? ICON_PLAY : ICON_PAUSE, on ? ICON_PAUSE : ICON_PLAY);
       el.classList.toggle('is-playing', on);
+      rows.forEach(function (b) { b.classList.toggle('is-playing', on && b.classList.contains('is-current')); });
       btn.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + title);
     }
     function load() {
@@ -452,7 +458,7 @@
           c.addListener('ready', function () { ready = true; el.classList.add('is-ready'); if (want) { want = false; c.play(); } });
           c.addListener('playback_update', function (e) {
             var x = e.data || {};
-            if (x.duration) { d = x.duration / 1000; range.max = Math.round(d); }
+            if (x.duration) { dur = x.duration / 1000; range.max = Math.round(dur); }
             p = (x.position || 0) / 1000;
             el.classList.toggle('is-loading', !!x.isBuffering);
             playing(!x.isPaused);
@@ -465,14 +471,42 @@
       s.onerror = function () { failed = true; el.classList.remove('is-loading'); };
       document.head.appendChild(s);
     }
-    btn.addEventListener('click', function () {
+    function start() {
       if (failed) { window.open(url, '_blank', 'noopener'); return; }
-      if (ready) { el.classList.contains('is-playing') ? ctl.pause() : ctl.play(); return; }
+      if (ready) { ctl.play(); return; }
       want = true; el.classList.add('is-loading'); load();
+    }
+    btn.addEventListener('click', function () {
+      if (ready && el.classList.contains('is-playing')) { ctl.pause(); return; }
+      start();
     });
+    /* Track list: swap the track into the player and play it */
+    function pick(i) {
+      var t = tracks[i]; if (!t) return;
+      var uri = 'spotify:track:' + t.spotify;
+      rows.forEach(function (b, k) {
+        var on = k === i;
+        b.classList.toggle('is-current', on); b.classList.remove('is-playing');
+        if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      if (uri === el.getAttribute('data-uri')) { if (!el.classList.contains('is-playing')) start(); return; }
+      title = t.title; url = 'https://open.spotify.com/track/' + t.spotify;
+      el.setAttribute('data-uri', uri); el.setAttribute('data-title', t.title);
+      $('.lp__label', el).textContent = t.label;
+      $('.lp__title cite', el).textContent = t.title;
+      $('.lp__sub', el).textContent = t.sub;
+      src.href = url;
+      range.setAttribute('aria-label', 'Position in ' + t.title);
+      dur = secs(t.length); range.max = dur; p = 0; paint();
+      playing(false);
+      el.classList.remove('is-swap'); void el.offsetWidth; el.classList.add('is-swap');
+      if (ready) { el.classList.add('is-loading'); ctl.loadUri(uri); ctl.play(); }
+      else start();
+    }
+    rows.forEach(function (b) { b.addEventListener('click', function () { pick(+b.getAttribute('data-track')); }); });
     range.addEventListener('input', function () {
       dragging = true; posEl.textContent = mmss(+range.value);
-      range.style.setProperty('--p', (d ? range.value / d * 100 : 0) + '%');
+      range.style.setProperty('--p', (dur ? range.value / dur * 100 : 0) + '%');
     });
     range.addEventListener('change', function () {
       dragging = false; p = +range.value;
@@ -612,6 +646,6 @@
   fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     hosts.forEach(function (h) { var fn = T[h.getAttribute('data-render')]; if (fn) h.innerHTML = fn(d); });
     $all('[data-hide-empty]').forEach(function (s) { var h = $('[data-render]', s); if (h && !h.innerHTML.trim()) s.hidden = true; });
-    fillText(); revealAll(); collage(); hoverList(); player(); timeline(); lightbox(d); jumpButton(); contactForm(d); bindCopy(d); arriveHash();
+    fillText(); revealAll(); collage(); hoverList(); player(d); timeline(); lightbox(d); jumpButton(); contactForm(d); bindCopy(d); arriveHash();
   }).catch(function () { revealAll(); arriveHash(); });
 })();
