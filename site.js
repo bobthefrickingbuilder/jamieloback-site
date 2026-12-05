@@ -112,8 +112,14 @@
           '<p>' + esc(e.text) + '</p><span class="ens__go">Visit</span></a></li>';
       }).join('') + '</ul>';
     },
+    composers: function (d) {
+      var c = d.premieres.composers || [];
+      if (!c.length) return '';
+      return '<div class="cwall"><p class="cwall__head label" data-reveal>Premiered under his baton</p>' +
+        '<ul class="cwall__names" data-stagger>' + c.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
+    },
     premieres: function (d) {
-      return '<ol class="plist" data-stagger>' + d.premieres.items.map(function (p) {
+      return '<span class="label plist__head">Selected premieres</span><ol class="plist" data-stagger>' + d.premieres.items.map(function (p) {
         return '<li><span class="plist__year">' + esc(p.year) + '</span><span class="plist__work"><cite>' + esc(p.work) + '</cite></span>' +
           '<span class="plist__who"><b>' + esc(p.composer) + '</b> · ' + esc(p.detail) + '</span></li>';
       }).join('') + '</ol>';

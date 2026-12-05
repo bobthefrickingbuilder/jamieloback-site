@@ -231,6 +231,16 @@ main{display:block}
 
 /* New music: premieres + recording */
 .newmusic{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px)}
+/* Composer wall: everyone whose music he has premiered */
+.cwall{margin:0 0 clamp(56px,7vw,100px)}
+.cwall__head{margin:0 0 clamp(16px,2vw,26px)}
+.cwall__names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.1em 0;font:300 clamp(34px,4.6vw,76px)/1.12 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
+.cwall__names li{white-space:nowrap}
+.cwall__names li:nth-child(even){font-style:italic;font-weight:280}
+.cwall__names li:nth-child(3n){color:var(--ember)}
+.cwall__names li:not(:last-child)::after{content:"";display:inline-block;width:.16em;height:.16em;margin:0 .42em;background:var(--rule);transform:translateY(-.24em) rotate(45deg);vertical-align:middle;font-style:normal}
+@media (max-width:600px){.cwall__names{font-size:clamp(28px,8.4vw,38px)}.cwall__names li{white-space:normal}}
+.plist__head{display:block;margin-bottom:16px}
 .plist{list-style:none;margin:0;padding:0}
 .plist li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:20px 0;border-top:1px solid var(--rule)}
 .plist li:last-child{border-bottom:1px solid var(--rule)}
