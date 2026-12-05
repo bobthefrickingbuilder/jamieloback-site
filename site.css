@@ -39,7 +39,7 @@ cite,em{font-style:italic}
 p{margin:0 0 1em}
 ::selection{background:var(--ember);color:#fff}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
-.on-ink :focus-visible,.jl-footer :focus-visible,.jl-land :focus-visible{outline-color:var(--candle)}
+.on-ink :focus-visible,.jl-footer :focus-visible{outline-color:var(--candle)}
 
 .wrap{width:min(var(--wrap),100% - 2*var(--gutter));margin-inline:auto}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -142,44 +142,6 @@ main{display:block}
   .blur-in .w{animation:none;opacity:1;filter:none;transform:none}
   .sec-head__rule{transform:none;transition:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
-}
-
-/* ---------- Landing (index.html) ----------
-   Name on the left; a three-photo mosaic on the right at the photos' true proportions
-   (4:5 portrait beside a 3:2 landscape over a 4:5 portrait), so nothing is zoomed. */
-.jl-land{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--ink);color:var(--on-ink);overflow:hidden;--pad:clamp(20px,3vw,44px);--gap:clamp(8px,.9vw,14px)}
-.jl-land canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.jl-land__panel{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;gap:40px;padding:clamp(28px,4.5vw,64px) clamp(24px,4vw,64px)}
-.jl-land__panel>div:nth-child(2){margin-block:auto}
-.jl-land__top{display:flex;align-items:center;gap:14px;color:var(--candle)}
-.jl-land__top .label{color:var(--candle)}
-.jl-land h1{font-size:clamp(56px,7.6vw,140px);font-weight:300;line-height:.9;letter-spacing:-.035em;margin:0 0 .3em}
-.jl-land h1 .w{display:block}
-.jl-land h1 .w:last-child{font-style:italic;font-weight:300;padding-left:.5em}
-.jl-land__role{font:400 clamp(18px,1.55vw,23px)/1.5 var(--font-display);color:var(--on-ink-muted);max-width:28ch;margin:0 0 2em}
-.jl-land__enter{display:inline-flex;align-items:center;gap:16px;color:var(--on-ink);text-decoration:none;font:600 13px/1 var(--font-label);letter-spacing:.2em;text-transform:uppercase;padding:16px 0;border-bottom:1px solid var(--candle)}
-.jl-land__enter span{display:inline-block;width:46px;height:1px;background:var(--candle);position:relative;transition:width .45s var(--ease)}
-.jl-land__enter span::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border-top:1px solid var(--candle);border-right:1px solid var(--candle);transform:rotate(45deg)}
-.jl-land__enter:hover span,.jl-land__enter:focus-visible span{width:74px}
-.jl-land__fade{opacity:0;animation:jl-fade 1.2s var(--ease) 1.4s forwards}
-@keyframes jl-fade{to{opacity:1}}
-.mosaic{position:relative;display:grid;grid-template-columns:1.533fr 1fr;gap:var(--gap);width:min(62vw,calc((100svh - 2 * var(--pad)) * 1.32));padding:var(--pad) var(--pad) var(--pad) 0}
-.mosaic__col{display:grid;grid-template-rows:auto 1fr;gap:var(--gap);min-height:0}
-.mosaic__col figure:last-child{min-height:0}
-.mosaic__col figure:last-child img{position:absolute;inset:0}
-.mosaic figure{position:relative;margin:0;overflow:hidden;background:var(--ink-2);clip-path:inset(100% 0 0 0);animation:jl-unveil 1.3s cubic-bezier(.7,0,.2,1) forwards}
-.mosaic figure:nth-of-type(1){aspect-ratio:4/5}
-.mosaic__col figure:first-child{aspect-ratio:3/2;animation-delay:.25s}
-.mosaic__col figure:last-child{animation-delay:.5s}
-.mosaic img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:jl-unzoom 2s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:inherit}
-@keyframes jl-unveil{to{clip-path:inset(0)}}
-@keyframes jl-unzoom{to{transform:none}}
-@media (prefers-reduced-motion:reduce){.jl-land__fade,.mosaic figure,.mosaic img{animation:none;opacity:1;clip-path:none;transform:none}}
-@media (max-width:820px){
-  .jl-land{grid-template-columns:1fr}
-  .mosaic{order:-1;width:100%;padding:12px 12px 0;--gap:8px}
-  .jl-land__panel{gap:30px;padding-top:30px}
-  .jl-land h1 .w:last-child{padding-left:0}
 }
 
 /* ---------- Home hero: stacked name beside an overlapping photo collage ---------- */
@@ -453,3 +415,32 @@ details.past summary:hover span{text-decoration:underline;text-underline-offset:
 .jl-404{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;background:var(--ink);color:var(--on-ink);padding:40px var(--gutter)}
 .jl-404 h1{font-size:clamp(46px,6vw,84px);font-weight:300;letter-spacing:-.03em}
 .jl-404 p{color:var(--on-ink-muted);margin:18px auto 34px;max-width:34ch}
+
+/* ---------- Intro (front page only; intro.js). Hidden unless the head script set .intro-on ---------- */
+.jli,.jli-skip{display:none}
+.intro-on .jli{display:block;position:fixed;inset:0;z-index:1000;background:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;animation:intro-failsafe 0s 3s forwards}
+.intro-on .jli-skip{display:inline-flex;animation:intro-failsafe 0s 3s forwards}
+.jli.is-running,.jli-skip.is-running{animation:none}
+@keyframes intro-failsafe{to{visibility:hidden;pointer-events:none}}
+/* The page under the intro waits; its own entrance starts as the tiles turn */
+.intro-on:not(.intro-out) main,.intro-on:not(.intro-out) main *,.intro-on:not(.intro-out) .jl-bar *{animation-play-state:paused!important}
+.jli-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.jli-stage.is-waiting span,.jli-stage.is-waiting .jli-rule{opacity:0}
+.jli-logo{display:inline-grid;justify-items:center;font:600 min(6.4vw,10vh)/1 var(--font-label);color:var(--on-ink);text-transform:uppercase;white-space:nowrap}
+.jli-row{display:flex}
+.jli-row span{display:inline-block}
+.jli-row span:not(:last-child){margin-right:.42em}
+.jli-rule{display:block;justify-self:stretch;height:max(2px,.025em);background:var(--candle);margin:.42em -.2em;transform-origin:50% 50%}
+@media (max-width:640px),(max-aspect-ratio:4/5){.jli-logo{font-size:min(10vw,8vh)}}
+.jli-hint{position:absolute;inset-inline:0;bottom:max(40px,env(safe-area-inset-bottom));margin:0;text-align:center;font:600 12px/1 var(--font-label);letter-spacing:.24em;text-transform:uppercase;color:var(--on-ink-muted);opacity:0}
+.jli-skip{position:fixed;top:18px;right:var(--edge);z-index:1001;align-items:center;min-height:44px;padding:0 18px;background:transparent;color:var(--on-ink-muted);border:1px solid var(--on-ink-rule);font:600 11.5px/1 var(--font-label);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.jli-skip:hover,.jli-skip:focus-visible{color:var(--on-ink);border-color:var(--candle)}
+.jli-skip:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
+.jli-tiles{position:absolute;inset:0;visibility:hidden}
+.jli.is-breaking{background:transparent;cursor:default}
+.jli.is-breaking>.jli-stage,.jli.is-breaking>.jli-hint{visibility:hidden}
+.jli.is-breaking .jli-tiles{visibility:visible}
+.jli-tile{position:absolute;perspective:1400px}
+.jli-card{position:absolute;inset:0;transform-style:preserve-3d}
+.jli-face{position:absolute;inset:-.5px;overflow:hidden;background:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.jli-stage--slice{inset:auto}

@@ -1,6 +1,6 @@
 /* Jamie Loback: renders data.json into [data-render] hosts and runs the page behaviour.
    Effects adapted from the webassets library: 001 reveal, 015 path draw, 049 blur-in words,
-   112 bokeh lights, 130 view-transition lightbox, 137 hover image list, 141 page transitions, 153 smart header. */
+   130 view-transition lightbox, 137 hover image list, 141 page transitions, 153 smart header. */
 (function () {
   'use strict';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -232,39 +232,6 @@
     });
   }
 
-  /* Candle bokeh in the landing panel (asset 112, warm hues only, slow) */
-  function bokeh() {
-    var cv = $('[data-bokeh]'); if (!cv || reduced) return;
-    var ctx = cv.getContext('2d'), W, H, dpr = Math.min(2, devicePixelRatio || 1), orbs = [], run = true;
-    function sprite(r, a, blur) {
-      var pad = Math.ceil(blur * 2) + 2, c = document.createElement('canvas'); c.width = c.height = (r + pad) * 2;
-      var g = c.getContext('2d'), cx = r + pad; g.filter = 'blur(' + blur + 'px)';
-      var gr = g.createRadialGradient(cx, cx, 0, cx, cx, r);
-      gr.addColorStop(0, 'rgba(240,196,130,' + (a * .35) + ')'); gr.addColorStop(.8, 'rgba(232,180,112,' + (a * .5) + ')'); gr.addColorStop(1, 'rgba(250,214,160,' + (a * .8) + ')');
-      g.fillStyle = gr; g.beginPath(); g.arc(cx, cx, r, 0, 6.283); g.fill(); return c;
-    }
-    function size() {
-      var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      orbs = []; var n = Math.round(Math.min(20, W * H / 32000));
-      for (var i = 0; i < n; i++) { var z = Math.random(), r = 8 + z * 46; orbs.push({ x: Math.random() * W, y: Math.random() * H, r: r, z: z, img: sprite(r * dpr, .55 + z * .45, (1 - z) * 7 * dpr), vy: -.05 - z * .16, ph: Math.random() * 6.28 }); }
-      orbs.sort(function (a, b) { return a.z - b.z; });
-    }
-    size(); addEventListener('resize', size);
-    document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) requestAnimationFrame(f); });
-    function f(t) {
-      if (!run) return;
-      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
-      orbs.forEach(function (o) {
-        o.y += o.vy; if (o.y < -o.r * 2) { o.y = H + o.r; o.x = Math.random() * W; }
-        ctx.globalAlpha = .22 + .2 * Math.sin(t / 1600 + o.ph);
-        var s = o.img.width / dpr; ctx.drawImage(o.img, o.x - s / 2, o.y - s / 2, s, s);
-      });
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-      requestAnimationFrame(f);
-    }
-    requestAnimationFrame(f);
-  }
-
   function parallax() {
     var im = $('[data-parallax]'); if (!im || reduced) return;
     var tick = false;
@@ -424,12 +391,12 @@
   if (/[?&]shot(&|=|$)/.test(location.search)) {
     reduced = true;
     var st = document.createElement('style');
-    st.textContent = '[data-reveal],[data-stagger]>*{opacity:1!important;transform:none!important;transition:none!important}.blur-in .w,.jl-land__fade,.mosaic figure,.mosaic img,.cl,.cl img{clip-path:none!important;animation:none!important;opacity:1!important;filter:none!important;transform:none!important}' + (innerHeight > 1300 ? '.jl-land{min-height:820px!important;height:820px}' : '') + '.jl-bar{position:absolute}';
+    st.textContent = '[data-reveal],[data-stagger]>*{opacity:1!important;transform:none!important;transition:none!important}.blur-in .w,.cl,.cl img{clip-path:none!important;animation:none!important;opacity:1!important;filter:none!important;transform:none!important}' + '.jl-bar{position:absolute}';
     document.head.appendChild(st);
   }
 
   /* ---------- Boot ---------- */
-  blurIn(); header(); bokeh(); parallax(); smoothLinks(); bindCalendar();
+  blurIn(); header(); parallax(); smoothLinks(); bindCalendar();
   var hosts = $all('[data-render]');
   if (!hosts.length) { revealAll(); arriveHash(); return; }
   fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
