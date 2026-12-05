@@ -2,7 +2,7 @@
   "_note": "Single source for Jamie's season, biographies, positions, premieres and photos. Edit here; the pages render from this file. After editing, bump ?v= on data.json is not needed (it is fetched fresh), but bump ?v= on site.css/site.js after changing those.",
 
   "person": {
-    "_help": "Basic facts used in metadata and the contact page. email stays null until Matthew supplies a public address; the contact form stays hidden while it is null. Never add a phone number.",
+    "_help": "Basic facts used in metadata and the contact page. email stays null until Matthew supplies a public address. (The message form has its own address: form.to below.) Never add a phone number.",
     "name": "Jamie Loback",
     "role": "Conductor",
     "city": "Ottawa",
