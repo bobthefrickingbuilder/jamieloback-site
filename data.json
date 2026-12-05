@@ -91,7 +91,7 @@
   },
 
   "season": {
-    "_help": "One entry per performance. date YYYY-MM-DD, time HH:MM (24h). Past dates move to 'Earlier this season' automatically. ensemble is the label shown above the title. role is optional (e.g. chorus preparation). programme: works, *asterisks* for titles. Messiah at the NAC: Jamie prepares the Capital Chamber Choir; the NAC conductor is not named on the choir's page. Mahler 3 at the NAC (June 17–18, 2027) is left out until it's confirmed the choir sings.",
+    "_help": "One entry per performance. date YYYY-MM-DD, time HH:MM (24h). Past dates move to 'Earlier this season' automatically. ensemble is the label shown above the title. role is optional (e.g. chorus preparation). programme: works, *asterisks* for titles. Messiah at the NAC: Jamie prepares the Capital Chamber Choir; the NAC conductor is not named on the choir's page. Mahler 3 at the NAC: the choir lists it in its own 2026–27 season; the NAC page names choirs of women's and children's voices, so 'Chorus preparation' follows the Messiah entries.",
     "items": [
       { "date": "2026-11-08", "time": "15:00", "ensemble": "Ottawa Regional Youth Choir", "title": "Duruflé's Requiem",
         "programme": "Duruflé, *Requiem*", "venue": "St. Barnabas Apostle and Martyr", "address": "70 James Street, Ottawa",
@@ -128,7 +128,9 @@
         "tickets": "https://www.zeffy.com/en-CA/ticketing/60th-anniversary-concert-2" },
       { "date": "2027-06-13", "time": "15:00", "ensemble": "Capital Chamber Choir", "title": "Emerging Composers of Our Time",
         "programme": "Ottawa premieres, works from the past year, and music by the choir's own members and alumni", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
-        "tickets": "https://www.capitalchamberchoir.ca/" }
+        "tickets": "https://www.capitalchamberchoir.ca/" },
+      { "date": "2027-06-17", "time": "20:00", "ensemble": "Capital Chamber Choir", "role": "Chorus preparation", "title": "Mahler at the NAC", "programme": "Mahler, *Symphony No. 3*, with the National Arts Centre Orchestra conducted by Alexander Shelley and mezzo-soprano Jennifer Johnston", "venue": "National Arts Centre, Southam Hall", "address": "1 Elgin Street, Ottawa", "tickets": "https://nac-cna.ca/en/event/40418" },
+      { "date": "2027-06-18", "time": "20:00", "ensemble": "Capital Chamber Choir", "role": "Chorus preparation", "title": "Mahler at the NAC", "programme": "Mahler, *Symphony No. 3*, with the National Arts Centre Orchestra conducted by Alexander Shelley and mezzo-soprano Jennifer Johnston", "venue": "National Arts Centre, Southam Hall", "address": "1 Elgin Street, Ottawa", "tickets": "https://nac-cna.ca/en/event/40418" }
     ]
   },
 
