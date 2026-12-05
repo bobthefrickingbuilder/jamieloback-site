@@ -82,8 +82,11 @@
         "detail": "Music by Nicholas Piper, Kelly-Marie Murphy, Christine Donkin, Steven Gellman, Andrea MacWilliams, Timothy Mott and Jocelyn Morlock.",
         "links": [
           { "label": "Apple Music", "url": "https://itunes.apple.com/ca/album/the-delight-of-paradise/id1228240031" },
-          { "label": "Spotify", "url": "https://open.spotify.com/artist/3A9Ayd5glnitW8lpF4Mqor" }
-        ] }
+          { "label": "Spotify", "url": "https://open.spotify.com/album/28uPRYPiJCi98f9DiZ55yz" }
+        ],
+        "listen": { "_help": "The player in the album card. spotify is the track id from the track's Spotify link. length is shown until Spotify reports the real one.",
+          "label": "First movement", "title": "My Heart Was Cloven", "sub": "Delight of Paradise, I",
+          "spotify": "57TcIrRzlfNBqfTYB1y0WF", "length": "8:31", "art": "images/delight-of-paradise.jpg" } }
     ]
   },
 
@@ -105,6 +108,7 @@
       { "date": "2026-12-16", "time": "19:00", "ensemble": "Capital Chamber Choir", "role": "Chorus preparation", "title": "Messiah at the NAC",
         "programme": "Handel, *Messiah*, with the National Arts Centre Orchestra and the Cantata Singers of Ottawa", "venue": "National Arts Centre, Southam Hall", "address": "1 Elgin Street, Ottawa",
         "tickets": "https://nac-cna.ca/en/event/40408" },
+      { "date": "2026-12-20", "time": "15:00", "ensemble": "St. Joseph's Parish Choir", "title": "Festival of Lessons and Carols", "programme": "Readings and carols for Advent and Christmas. Freewill offering for St. Joe's Supper Table", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa" },
       { "date": "2027-01-31", "time": "15:00", "ensemble": "Ottawa Regional Youth Choir", "title": "Young Maestros' Showcase",
         "programme": "Choral, solo and small-ensemble music chosen by the choristers", "venue": "St. Joseph's Parish", "address": "174 Wilbrod Street, Ottawa",
         "tickets": "https://www.zeffy.com/en-CA/ticketing/ottawa-regional-youth-choir-2026-27-season-tickets" },
