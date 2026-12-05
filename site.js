@@ -71,8 +71,8 @@
     collage: function (d) {
       return d.home.collage.slice(0, 4).map(function (k, i) {
         var p = d.photos.items[k];
-        return '<a class="cl cl--' + (i + 1) + '" href="photos.html" style="--ar:' + p.w + '/' + p.h + '"><img src="' + img(k) + '" srcset="' + img(k) + ' 760w, ' + img(k, 'full') + ' 1800w" sizes="' + (i ? '(min-width:901px) 340px, 50vw' : '(min-width:901px) 400px, 60vw') +
-          '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.alt) + '"></a>';
+        return '<div class="cl cl--' + (i + 1) + '" style="--ar:' + p.w + '/' + p.h + '"><img src="' + img(k) + '" srcset="' + img(k) + ' 760w, ' + img(k, 'full') + ' 1800w" sizes="' + (i ? '(min-width:901px) 340px, 50vw' : '(min-width:901px) 400px, 60vw') +
+          '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.alt) + '"></div>';
       }).join('');
     },
     heroNext: function (d) {
@@ -239,9 +239,9 @@
     addEventListener('scroll', function () { if (!tick) { requestAnimationFrame(u); tick = true; } }, { passive: true });
   }
 
-  /* Ensemble hover preview (asset 137) */
+  /* Ensemble hover preview (asset 137): only where the list's host has data-preview. Off on Home, where photos don't react to the cursor */
   function hoverList() {
-    var list = $('.ens'); if (!list || !matchMedia('(hover:hover) and (min-width:901px)').matches) return;
+    var list = $('[data-preview] .ens'); if (!list || !matchMedia('(hover:hover) and (min-width:901px)').matches) return;
     var prev = document.createElement('div'); prev.className = 'ens-preview'; prev.setAttribute('aria-hidden', 'true'); document.body.appendChild(prev);
     var links = $all('a', list), imgs = links.map(function (a) {
       var d = document.createElement('div'); d.style.backgroundImage = 'url(' + img(a.getAttribute('data-photo')) + ')'; prev.appendChild(d); return d;

@@ -161,14 +161,12 @@ main{display:block}
 /* Overlapping photo collage: each photo keeps its own shape; a plaster edge separates the overlaps */
 .collage{position:relative;aspect-ratio:72/56;--fill:calc((100svh - var(--bar-h) - var(--band-h) - 2 * var(--hp)) * 72 / 56);width:min(var(--fill),60vw,1000px)}
 @media (min-width:1900px){.collage{width:min(var(--fill),calc(var(--wrap-wide) - 540px))}}
-.cl{position:absolute;display:block;aspect-ratio:var(--ar);background:var(--ink-2);box-shadow:0 0 0 clamp(4px,.45vw,7px) var(--plaster),0 26px 50px -26px rgba(23,17,14,.5);transition:scale .6s var(--ease);animation:cl-in 1.1s var(--ease) backwards}
+.cl{position:absolute;display:block;aspect-ratio:var(--ar);background:var(--ink-2);box-shadow:0 0 0 clamp(4px,.45vw,7px) var(--plaster),0 26px 50px -26px rgba(23,17,14,.5);pointer-events:none;animation:cl-in 1.1s var(--ease) backwards}
 .cl img{width:100%;height:100%;object-fit:cover}
 .cl--1{left:14%;top:4%;width:50%;z-index:1}
 .cl--2{right:0;top:0;width:44%;z-index:2;animation-delay:.15s}
 .cl--3{left:58%;top:50%;width:30%;z-index:3;animation-delay:.3s}
 .cl--4{left:0;top:65%;width:38%;z-index:4;animation-delay:.45s}
-.cl:hover,.cl:focus-visible{z-index:5;scale:1.03}
-.cl:focus-visible{outline:2px solid var(--ember);outline-offset:9px}
 @keyframes cl-in{from{opacity:0;transform:translateY(28px)}}
 /* Band under the hero: the three posts in spaced capitals, split by fine candle rules like the tab icon */
 .jl-band{background:var(--ink);color:var(--on-ink);min-height:var(--band-h);display:flex;align-items:center;justify-content:center;padding:12px var(--edge);border-top:3px solid var(--candle)}
@@ -176,7 +174,7 @@ main{display:block}
 .jl-band li{display:flex;align-items:center;gap:clamp(22px,3.4vw,52px)}
 .jl-band li+li::before{content:"";width:1px;height:1.6em;background:var(--candle)}
 @media (max-width:700px){.jl-band ul{flex-direction:column;gap:10px}.jl-band li+li::before{display:none}.jl-band ul{letter-spacing:.22em}}
-@media (prefers-reduced-motion:reduce){.cl{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.cl{animation:none}}
 /* Desktop: the hero and its band fill the first screen exactly, the band sitting on the bottom edge */
 @media (min-width:901px){
   .jl-hero{min-height:calc(100svh - var(--bar-h));display:flex;flex-direction:column}
