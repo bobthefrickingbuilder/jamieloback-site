@@ -42,9 +42,8 @@
   },
 
   "positions": {
-    "_help": "Career list on About, newest first. Years as shown.",
+    "_help": "Career list on About, newest first. Years as shown. Posts only: awards go in recognition.",
     "items": [
-      { "years": "2026", "title": "President's Leadership Award", "org": "Choirs Ontario" },
       { "years": "2025", "title": "Conductor", "org": "Ontario Youth Choir" },
       { "years": "2015–2021", "title": "Artistic Director", "org": "Ottawa Children's Choir" },
       { "years": "2012–", "title": "Artistic Director", "org": "Ottawa Regional Youth Choir" },
