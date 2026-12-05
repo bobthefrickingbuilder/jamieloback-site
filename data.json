@@ -46,11 +46,11 @@
     "items": [
       { "years": "2025", "title": "Conductor", "org": "Ontario Youth Choir" },
       { "years": "2015–2021", "title": "Artistic Director", "org": "Ottawa Children's Choir" },
-      { "years": "2012–", "title": "Artistic Director", "org": "Ottawa Regional Youth Choir" },
-      { "years": "2012–", "title": "Artistic Director", "org": "Capital Chamber Choir" },
+      { "years": "2012–present", "title": "Artistic Director", "org": "Ottawa Regional Youth Choir" },
+      { "years": "2012–present", "title": "Artistic Director", "org": "Capital Chamber Choir" },
       { "years": "2012–2013", "title": "Children's Chorus Master", "org": "Opera Lyra Ottawa" },
       { "years": "2010–2015", "title": "Conductor", "org": "Ottawa Catholic School Board Chamber Choir" },
-      { "years": "2005–", "title": "Director of Music", "org": "St. Joseph's Parish, Ottawa" }
+      { "years": "2005–present", "title": "Director of Music", "org": "St. Joseph's Parish, Ottawa" }
     ]
   },
 
