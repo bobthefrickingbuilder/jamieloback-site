@@ -125,10 +125,18 @@
       if (!g) return '';
       return '<a href="season.html"><span class="label">Next performance</span><b>' + md(g.title) + '</b><span>' + dateLong(g) + ' · ' + esc(g.venue) + '</span></a>';
     },
-    quotes: function (d) {
-      return d.press.quotes.map(function (q) {
-        return '<blockquote class="quote"><p>“' + esc(q.text) + '”</p><footer>' + esc(q.source) + ', ' + esc(q.date) + '</footer></blockquote>';
-      }).join('');
+    pressBand: function (d) {
+      var q = d.press.quotes;
+      return '<span class="label pq__label">In the press</span>' +
+        '<ul class="visually-hidden">' + q.map(function (x) { return '<li><blockquote><p>' + esc(x.text) + '</p><footer>' + esc(x.source) + ', ' + esc(x.date) + '</footer></blockquote></li>'; }).join('') + '</ul>' +
+        '<div class="pq__stage" aria-hidden="true">' +
+          q.map(function (x) { return '<div class="pq__size"><p class="pq__text">“' + esc(x.text) + '”</p><p class="pq__src">' + esc(x.source) + ' · ' + esc(x.date) + '</p></div>'; }).join('') +
+          '<div class="pq__live"><p class="pq__text"><span class="pq__typed"></span><span class="pq__caret"></span></p><p class="pq__src"></p></div>' +
+        '</div>' +
+        '<div class="pq__nav"><div class="pq__nums" role="group" aria-label="Choose a quote">' + q.map(function (x, i) {
+          return '<button type="button" data-q="' + i + '" aria-label="Quote ' + (i + 1) + ': ' + esc(x.source) + '">' + String(i + 1).padStart(2, '0') + '</button>';
+        }).join('') + '<span class="pq__bar" aria-hidden="true"><i></i></span></div>' +
+        '<button type="button" class="pq__pause" aria-label="Pause the quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON_PAUSE + '"/></svg></button></div>';
     },
     band: function (d) {
       return '<ul>' + d.ensembles.items.map(function (e) { return '<li>' + esc(e.name) + '</li>'; }).join('') + '</ul>';
@@ -519,6 +527,85 @@
     } else load();
   }
 
+  /* Press band on Home: one quote at a time, typed out (asset 028), cleared with a blur
+     crossfade (037). The numbers carry a sliding gold line (086) that fills while a quote
+     holds (025). Waits until on screen. Hover, keyboard focus, the pause button, scrolling away or a
+     hidden tab hold the current quote (typing always finishes). Screen readers get the full list instead. */
+  function pressBand(d) {
+    var box = $('.pq'); if (!box) return;
+    var quotes = d.press.quotes, live = $('.pq__live', box), typed = $('.pq__typed', box), src = $('.pq__src', live);
+    var nums = $all('[data-q]', box), bar = $('.pq__bar', box), fill = $('.pq__bar i', box), pbtn = $('.pq__pause', box), picon = $('path', pbtn);
+    var HOLD = 6500, cur = -1, timer = 0, held = 0, heldAt = 0, paused = false, userPaused = false, visible = false, run = 0;
+    var still = reduced || /[?&]shot\b/.test(location.search);
+    function slide(i) {
+      var b = nums[i]; if (!b) return;
+      bar.style.transform = 'translateX(' + b.offsetLeft + 'px)'; bar.style.width = b.offsetWidth + 'px';
+      nums.forEach(function (n, k) { if (k === i) n.setAttribute('aria-current', 'true'); else n.removeAttribute('aria-current'); });
+    }
+    function sleep(ms, id) { return new Promise(function (r) { setTimeout(function () { r(id === run); }, ms); }); }
+    function hold(id) {
+      /* the line fills over HOLD ms, stopping while paused */
+      held = 0;
+      return new Promise(function (done) {
+        (function tick() {
+          if (id !== run) return done(false);
+          var now = performance.now();
+          if (!paused) held += now - (heldAt || now);
+          heldAt = now;
+          fill.style.transform = 'scaleX(' + Math.min(1, held / HOLD) + ')';
+          if (held >= HOLD) return done(true);
+          requestAnimationFrame(tick);
+        })();
+      });
+    }
+    function show(i) {
+      var id = ++run, q = quotes[i], text = '“' + q.text + '”';
+      cur = i; slide(i); heldAt = 0; fill.style.transform = 'scaleX(0)';
+      live.classList.remove('is-out', 'is-done'); src.textContent = '';
+      if (still) {
+        typed.textContent = text; src.textContent = q.source + ' · ' + q.date;
+        live.classList.add('is-done'); live.classList.remove('is-fade'); void live.offsetWidth; live.classList.add('is-fade');
+        return hold(id).then(function (ok) { if (ok) show((i + 1) % quotes.length); });
+      }
+      typed.textContent = ''; live.classList.add('is-typing');
+      var step = Math.max(14, Math.min(40, 3800 / text.length)), n = 0;
+      (function type() {
+        if (id !== run) return;
+        n++; typed.textContent = text.slice(0, n);
+        if (n < text.length) { setTimeout(type, step + Math.random() * step * .7 + (/[,.;]/.test(text[n - 1]) ? step * 4 : 0)); return; }
+        live.classList.remove('is-typing'); live.classList.add('is-done');
+        src.textContent = q.source + ' · ' + q.date;
+        hold(id).then(function (ok) {
+          if (!ok) return;
+          live.classList.add('is-out');
+          sleep(650, id).then(function (ok2) { if (ok2) show((i + 1) % quotes.length); });
+        });
+      })();
+    }
+    function setPaused() {
+      paused = userPaused || !visible || document.hidden || box.matches(':hover') || !!box.querySelector(':focus-visible');
+      box.classList.toggle('is-paused', paused);
+    }
+    pbtn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      morph(picon, userPaused ? ICON_PAUSE : ICON_PLAY, userPaused ? ICON_PLAY : ICON_PAUSE);
+      pbtn.setAttribute('aria-label', userPaused ? 'Play the quotes' : 'Pause the quotes');
+      setPaused();
+    });
+    nums.forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-q')); }); });
+    box.addEventListener('mouseenter', setPaused); box.addEventListener('mouseleave', setPaused);
+    box.addEventListener('focusin', setPaused); box.addEventListener('focusout', function () { setTimeout(setPaused, 0); });
+    document.addEventListener('visibilitychange', setPaused);
+    addEventListener('resize', function () { slide(cur < 0 ? 0 : cur); });
+    slide(0);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting; setPaused();
+        if (visible && cur < 0) show(0);
+      }, { threshold: .35 }).observe(box);
+    } else { visible = true; show(0); }
+  }
+
   /* Contact form: sends through FormSubmit's AJAX endpoint (address in data.json form.to) */
   function contactForm(d) {
     var f = $('[data-form]'); if (!f) return;
@@ -646,6 +733,6 @@
   fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     hosts.forEach(function (h) { var fn = T[h.getAttribute('data-render')]; if (fn) h.innerHTML = fn(d); });
     $all('[data-hide-empty]').forEach(function (s) { var h = $('[data-render]', s); if (h && !h.innerHTML.trim()) s.hidden = true; });
-    fillText(); revealAll(); collage(); hoverList(); player(d); timeline(); lightbox(d); jumpButton(); contactForm(d); bindCopy(d); arriveHash();
+    fillText(); revealAll(); collage(); hoverList(); player(d); pressBand(d); timeline(); lightbox(d); jumpButton(); contactForm(d); bindCopy(d); arriveHash();
   }).catch(function () { revealAll(); arriveHash(); });
 })();
