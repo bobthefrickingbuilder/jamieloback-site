@@ -5,16 +5,16 @@
 :root{
   --plaster:#F4EFE9;      /* page ground: church plaster */
   --paper:#FBF8F4;        /* raised surfaces on plaster */
-  --ink:#0C1017;          /* dark bands: blue-black (Matthew, Dec 2026) */
-  --ink-2:#161B25;        /* raised surfaces on ink */
+  --ink:#17110E;          /* dark bands: warm near-black (blue-black tried and dropped, Dec 2026) */
+  --ink-2:#231A16;        /* raised surfaces on ink */
   --text:#1D1714;
   --muted:#5B514B;        /* 7.3:1 on plaster */
   --rule:#B3A79D;
   --ember:#943627;        /* poppy / wreath red. Light ground only: 6.6:1 on plaster */
   --candle:#E3C48F;       /* labels, hairlines on ink: 11:1 on ink */
   --on-ink:#F1E9E1;
-  --on-ink-muted:#ABB0BA; /* 8.8:1 on ink */
-  --on-ink-rule:#2E3542;
+  --on-ink-muted:#B9ABA1; /* 8.1:1 on ink */
+  --on-ink-rule:#4A3C35;
 
   --font-display:"Fraunces", Georgia, "Times New Roman", serif;
   --font-body:"Fraunces", Georgia, serif;
@@ -173,7 +173,7 @@ main{display:block}
 /* Overlapping photo collage: each photo keeps its own shape; a plaster edge separates the overlaps */
 .collage{position:relative;aspect-ratio:72/56;--fill:calc((100svh - var(--bar-h) - var(--band-h) - 2 * var(--hp)) * 72 / 56);width:min(var(--fill),60vw,1000px)}
 @media (min-width:1900px){.collage{width:min(var(--fill),calc(var(--wrap-wide) - 540px))}}
-.cl{position:absolute;display:block;aspect-ratio:var(--ar);background:var(--ink-2);box-shadow:0 0 0 clamp(4px,.45vw,7px) var(--plaster),0 26px 50px -26px rgba(12,16,23,.5);pointer-events:none;animation:cl-in 1.1s var(--ease) backwards}
+.cl{position:absolute;display:block;aspect-ratio:var(--ar);background:var(--ink-2);box-shadow:0 0 0 clamp(4px,.45vw,7px) var(--plaster),0 26px 50px -26px rgba(23,17,14,.5);pointer-events:none;animation:cl-in 1.1s var(--ease) backwards}
 .cl img{width:100%;height:100%;object-fit:cover}
 .cl--1{left:14%;top:4%;width:50%;z-index:1}
 .cl--2{right:0;top:0;width:44%;z-index:2;animation-delay:.15s}
@@ -231,7 +231,7 @@ main{display:block}
 .ens a:hover>div,.ens a:focus-visible>div,.ens a:hover>p,.ens a:focus-visible>p{transform:translateX(clamp(10px,1.6vw,22px))}
 .ens a:hover h3,.ens a:focus-visible h3{color:var(--ember)}
 .ens a:hover .ens__go,.ens a:focus-visible .ens__go{text-decoration-color:currentColor}
-.ens-preview{position:fixed;left:0;top:0;width:240px;height:300px;pointer-events:none;z-index:60;overflow:hidden;opacity:0;transition:opacity .3s;box-shadow:0 24px 60px rgb(12 16 23 / .28)}
+.ens-preview{position:fixed;left:0;top:0;width:240px;height:300px;pointer-events:none;z-index:60;overflow:hidden;opacity:0;transition:opacity .3s;box-shadow:0 24px 60px rgb(23 17 14 / .28)}
 .ens-preview.on{opacity:1}
 .ens-preview div{position:absolute;inset:0;background-size:cover;background-position:center 30%;clip-path:inset(100% 0 0 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
 .ens-preview div.show{clip-path:inset(0)}
@@ -310,9 +310,9 @@ main{display:block}
 .lp__t{font:500 12px/1 var(--font-label);letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--on-ink-muted);min-width:4ch}
 .lp__t:last-child{text-align:right}
 .lp input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:0;background:transparent;cursor:pointer}
-.lp input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(var(--candle),var(--candle)) 0 0/var(--p) 100% no-repeat,#3E4553}
+.lp input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(var(--candle),var(--candle)) 0 0/var(--p) 100% no-repeat,#5E4E45}
 .lp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-5px;border-radius:50%;background:var(--candle);border:0;transition:transform var(--dur-hover) var(--ease)}
-.lp input[type=range]::-moz-range-track{height:2px;background:#3E4553}
+.lp input[type=range]::-moz-range-track{height:2px;background:#5E4E45}
 .lp input[type=range]::-moz-range-progress{height:2px;background:var(--candle)}
 .lp input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--candle);border:0}
 .lp input[type=range]:hover::-webkit-slider-thumb,.lp input[type=range]:focus-visible::-webkit-slider-thumb{transform:scale(1.3)}
