@@ -568,7 +568,7 @@
         return hold(id).then(function (ok) { if (ok) show((i + 1) % quotes.length); });
       }
       typed.textContent = ''; live.classList.add('is-typing');
-      var step = Math.max(14, Math.min(40, 3800 / text.length)), n = 0;
+      var step = Math.max(9, Math.min(28, 2600 / text.length)), n = 0;
       (function type() {
         if (id !== run) return;
         n++; typed.textContent = text.slice(0, n);
