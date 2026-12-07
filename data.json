@@ -22,10 +22,14 @@
   },
 
   "press": {
-    "_help": "Short, real quotes only, with source and date. Shown on Home.",
+    "_help": "Short, real quotes only, with source and date. Shown on Home, in this order. Added Dec 7 2026, checked word for word against: Choirs Ontario award announcement (choirsontario.org, Nov 23 2026; the committee quote has no closing period in the original), capitalchamberchoir.ca homepage (Gauthier, Artsfile, June 24 2017, as quoted by the choir; original review not seen), icareifyoulisten.com/2014/08/new-choral-works-ottawa (Aug 6 2014; Curtis Perry, probably the same Curtis Perry who took the photos). Matthew will remove any that don't work.",
     "quotes": [
+      { "text": "Jamie demonstrates an exceptional ability to foster connection, trust and community across Ontario’s choral landscape. His leadership combines artistic excellence with pedagogical skill, and a deep commitment to mentoring future musicians and championing Canadian composers.", "source": "President’s Leadership Award Committee, Choirs Ontario", "date": "November 2026" },
+      { "text": "Jamie’s extensive career as a choral conductor, artistic director, and mentor have identified him as a prominent leader within Ontario and beyond.", "source": "Choirs Ontario", "date": "November 2026" },
+      { "text": "A convincing, convicted effort under Loback's limpid direction.", "source": "Natasha Gauthier, ArtsFile", "date": "December 2019" },
       { "text": "Loback's conducting was crystalline.", "source": "Natasha Gauthier, ArtsFile", "date": "May 2018" },
-      { "text": "A convincing, convicted effort under Loback's limpid direction.", "source": "Natasha Gauthier, ArtsFile", "date": "December 2019" }
+      { "text": "Jamie Loback has developed a sound serene and urgent, cerebral and spiritual, with immaculate tuning and laser-cut precision.", "source": "Natasha Gauthier, ArtsFile", "date": "June 2017" },
+      { "text": "The Capital Chamber Choir was the focus of the evening, with a model of competence and restraint, Jamie Loback, at the helm.", "source": "Curtis Perry, I Care If You Listen", "date": "August 2014" }
     ]
   },
 

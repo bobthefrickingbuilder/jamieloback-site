@@ -205,7 +205,8 @@ main{display:block}
 
 /* Intro + press */
 .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,96px);align-items:start}
-.intro .lede{max-width:none;font-size:clamp(23px,2.3vw,32px);line-height:1.38;margin:0}
+.intro .lede{max-width:none;font-size:clamp(23px,2.3vw,32px);line-height:1.38;margin:0;position:sticky;top:calc(var(--bar-h) + 32px)}
+@media (max-width:900px){.intro .lede{position:static}}
 .intro .lede a{color:var(--ember)}
 .quotes{display:grid;gap:34px;padding-top:8px}
 .quote{margin:0;border-left:2px solid var(--ember);padding-left:22px}
