@@ -131,7 +131,7 @@
         '<ul class="visually-hidden">' + q.map(function (x) { return '<li><blockquote><p>' + esc(x.text) + '</p><footer>' + esc(x.source) + ', ' + esc(x.date) + '</footer></blockquote></li>'; }).join('') + '</ul>' +
         '<div class="pq__stage" aria-hidden="true">' +
           q.map(function (x) { return '<div class="pq__size"><p class="pq__text">“' + esc(x.text) + '”</p><p class="pq__src">' + esc(x.source) + ' · ' + esc(x.date) + '</p></div>'; }).join('') +
-          '<div class="pq__live"><p class="pq__text"><span class="pq__typed"></span><span class="pq__caret"></span></p><p class="pq__src"></p></div>' +
+          '<div class="pq__live"><p class="pq__text"><span class="pq__typed"></span><span class="pq__caret"></span><span class="pq__rest"></span></p><p class="pq__src"></p></div>' +
         '</div>' +
         '<div class="pq__nav"><div class="pq__nums" role="group" aria-label="Choose a quote">' + q.map(function (x, i) {
           return '<button type="button" data-q="' + i + '" aria-label="Quote ' + (i + 1) + ': ' + esc(x.source) + '">' + String(i + 1).padStart(2, '0') + '</button>';
@@ -533,7 +533,7 @@
      hidden tab hold the current quote (typing always finishes). Screen readers get the full list instead. */
   function pressBand(d) {
     var box = $('.pq'); if (!box) return;
-    var quotes = d.press.quotes, live = $('.pq__live', box), typed = $('.pq__typed', box), src = $('.pq__src', live);
+    var quotes = d.press.quotes, live = $('.pq__live', box), typed = $('.pq__typed', box), rest = $('.pq__rest', box), src = $('.pq__src', live);
     var nums = $all('[data-q]', box), bar = $('.pq__bar', box), fill = $('.pq__bar i', box), pbtn = $('.pq__pause', box), picon = $('path', pbtn);
     var HOLD = 6500, cur = -1, timer = 0, held = 0, heldAt = 0, paused = false, userPaused = false, visible = false, run = 0;
     var still = reduced || /[?&]shot\b/.test(location.search);
@@ -544,7 +544,7 @@
     }
     function sleep(ms, id) { return new Promise(function (r) { setTimeout(function () { r(id === run); }, ms); }); }
     function hold(id) {
-      /* the line fills over HOLD ms, stopping while paused */
+      /* the line fills over HOLD ms, stopping while paused. Short quotes hold for less time */
       held = 0;
       return new Promise(function (done) {
         (function tick() {
@@ -560,18 +560,20 @@
     }
     function show(i) {
       var id = ++run, q = quotes[i], text = '“' + q.text + '”';
+      HOLD = Math.max(3200, Math.min(6500, text.length * 24));
       cur = i; slide(i); heldAt = 0; fill.style.transform = 'scaleX(0)';
       live.classList.remove('is-out', 'is-done'); src.textContent = '';
       if (still) {
-        typed.textContent = text; src.textContent = q.source + ' · ' + q.date;
+        typed.textContent = text; rest.textContent = ''; src.textContent = q.source + ' · ' + q.date;
         live.classList.add('is-done'); live.classList.remove('is-fade'); void live.offsetWidth; live.classList.add('is-fade');
         return hold(id).then(function (ok) { if (ok) show((i + 1) % quotes.length); });
       }
-      typed.textContent = ''; live.classList.add('is-typing');
+      /* the untyped rest is laid out but invisible, so lines never rewrap and the quote can sit centred from the start */
+      typed.textContent = ''; rest.textContent = text; live.classList.add('is-typing');
       var step = Math.max(9, Math.min(28, 2600 / text.length)), n = 0;
       (function type() {
         if (id !== run) return;
-        n++; typed.textContent = text.slice(0, n);
+        n++; typed.textContent = text.slice(0, n); rest.textContent = text.slice(n);
         if (n < text.length) { setTimeout(type, step + Math.random() * step * .7 + (/[,.;]/.test(text[n - 1]) ? step * 4 : 0)); return; }
         live.classList.remove('is-typing'); live.classList.add('is-done');
         src.textContent = q.source + ' · ' + q.date;
