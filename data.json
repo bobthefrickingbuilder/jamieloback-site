@@ -58,7 +58,7 @@
   },
 
   "recognition": {
-    "_help": "Shown on Home (dark band) and About. Rideau Hall (Order of Canada) is left out at Matthew's request.",
+    "_help": "Shown on About only (Home has the press band in its place). Rideau Hall (Order of Canada) is left out at Matthew's request.",
     "items": [
       { "year": "2026", "text": "President's Leadership Award", "detail": "Choirs Ontario" },
       { "year": "2026", "text": "Featured choir, Podium, Victoria", "detail": "Capital Chamber Choir · Choral Canada" },
@@ -69,8 +69,8 @@
   },
 
   "premieres": {
-    "_help": "World premieres Jamie conducted. composers: the wall of names; every composer whose music he has premiered, shown exactly in this order: Matthew Menard, Soroosh Kahnemuyipour and Madox Terrell first, in that order (Matthew's call), then by first premiere: Mott 2013, Eatock 2017, Green 2018; MacWilliams undated, so last. The 'Selected premieres' list was taken off the page at Matthew's request (Dec 2026) and replaced by the track list; for reference it held Terrell & Menard, Inferno (ORYC, Creation concert, May 5 2024), Terrell, Quoniam Iniquitates (CCC, 2018) and Green, In Flanders Fields (CCC, 2018). Colin Eatock: Out of My Deeper Heart, CCC with cellist Erin Joyce, June 24 2017 (from colineatock.com).",
-    "composers": ["Matthew Menard", "Soroosh Kahnemuyipour", "Madox Terrell", "Timothy Mott", "Colin Eatock", "Emily Green", "Andrea MacWilliams"]
+    "_help": "World premieres Jamie conducted. composers: the wall of names; every composer whose music he has premiered, shown exactly in this order: Matthew Menard, Soroosh Kahnemuyipour and Madox Terrell first, in that order (Matthew's call), then by first premiere: Mott 2013, Eatock 2017, Green 2018; MacWilliams and van der Aa undated, so last (van der Aa added Dec 7 2026 at Matthew's word; no date found online). The 'Selected premieres' list was taken off the page at Matthew's request (Dec 2026) and replaced by the track list; for reference it held Terrell & Menard, Inferno (ORYC, Creation concert, May 5 2024), Terrell, Quoniam Iniquitates (CCC, 2018) and Green, In Flanders Fields (CCC, 2018). Colin Eatock: Out of My Deeper Heart, CCC with cellist Erin Joyce, June 24 2017 (from colineatock.com).",
+    "composers": ["Matthew Menard", "Soroosh Kahnemuyipour", "Madox Terrell", "Timothy Mott", "Colin Eatock", "Emily Green", "Andrea MacWilliams", "Brie van der Aa"]
   },
 
   "recording": {

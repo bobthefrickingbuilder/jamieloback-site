@@ -249,14 +249,6 @@ main{display:block}
 .cwall__names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));column-gap:clamp(24px,3vw,48px);border-bottom:1px solid var(--rule)}
 .cwall__names li{border-top:1px solid var(--rule);padding:18px 0 20px;font:350 clamp(22px,1.9vw,28px)/1.2 var(--font-display);letter-spacing:-.01em;margin-bottom:-1px}
 .plist__head{display:block;margin-bottom:16px}
-.plist{list-style:none;margin:0;padding:0}
-.plist li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;padding:20px 0;border-top:1px solid var(--rule)}
-.plist li:last-child{border-bottom:1px solid var(--rule)}
-.plist__year{font:600 13px/1.9 var(--font-label);letter-spacing:.1em;color:var(--muted)}
-.plist__work{font:400 clamp(22px,2vw,28px)/1.2 var(--font-display)}
-.plist__work cite{font-weight:380}
-.plist__who{grid-column:2;font-size:16px;color:var(--muted)}
-.plist__who b{font-weight:600;color:var(--text)}
 /* Track list beside the album card: picks what the player plays */
 .plist__head cite{font-style:italic;text-transform:none;letter-spacing:0;font:italic 400 14px var(--font-display)}
 .tlist{list-style:none;margin:0;padding:0}

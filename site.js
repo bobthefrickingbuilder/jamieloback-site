@@ -241,10 +241,10 @@
 
   /* ---------- Behaviour ---------- */
   /* 007 text fill: words go from faint to full ink as the passage moves up the screen. Each
-     [data-fill] block (the whole bio, or one quote) is one run of words with a single reading
+     [data-fill] block (the whole bio) is one run of words with a single reading
      line at 75% of the screen height, so only one place is ever part-lit. */
   function fillText() {
-    var els = $all('.quote p, [data-fill]');
+    var els = $all('[data-fill]');
     if (!els.length || reduced || /[?&]shot/.test(location.search)) return;
     function split(node, words) {
       [].slice.call(node.childNodes).forEach(function (n) {
