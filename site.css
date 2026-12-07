@@ -644,6 +644,10 @@ details.past[open]::details-content{block-size:auto}
 .pq{--pq-muted:var(--on-ink-muted);--pq-strong:var(--on-ink);--pq-rule:var(--on-ink-rule);--pq-accent:var(--candle)}
 .pq--light{--pq-muted:var(--muted);--pq-strong:var(--text);--pq-rule:var(--rule);--pq-accent:var(--ember)}
 .pq--light>.wrap{border-top:1px solid var(--rule);padding-top:clamp(28px,3vw,40px)}
+#intro.pq{padding-top:clamp(56px,7vw,100px)}
+.pq__lede{max-width:34ch;font-size:clamp(23px,2.3vw,32px);line-height:1.38;margin:0 0 clamp(48px,6vw,84px);color:var(--on-ink)}
+.pq__lede+div{border-top:1px solid var(--on-ink-rule);padding-top:clamp(40px,5vw,64px)}
+.pq__lede a{color:var(--candle)}
 .pq__label{display:block;margin-bottom:clamp(22px,3vw,38px)}
 .pq__stage{display:grid}
 .pq__stage>*{grid-area:1/1}
