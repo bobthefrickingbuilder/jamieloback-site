@@ -408,11 +408,11 @@
     var btns = $all('[data-lb]'); if (!btns.length) return;
     var keys = btns.map(function (b) { return b.getAttribute('data-key'); });
     var lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo viewer');
-    lb.innerHTML = '<img alt=""><p class="lb__cap"></p><button class="lb__pv" type="button" aria-label="Previous photo">←</button><button class="lb__nx" type="button" aria-label="Next photo">→</button><button class="lb__x" type="button" aria-label="Close">✕</button>';
+    lb.innerHTML = '<img alt=""><button class="lb__pv" type="button" aria-label="Previous photo">←</button><button class="lb__nx" type="button" aria-label="Next photo">→</button><button class="lb__x" type="button" aria-label="Close">✕</button>';
     document.body.appendChild(lb);
-    var big = $('img', lb), cap = $('.lb__cap', lb), cur = -1, opener = null;
+    var big = $('img', lb), cur = -1, opener = null;
     function vt(fn) { return document.startViewTransition && !reduced ? document.startViewTransition(fn).finished : Promise.resolve(fn()); }
-    function set(i) { var k = keys[i], p = d.photos.items[k]; big.src = img(k, 'full'); big.alt = p.alt; cap.textContent = 'Photo: ' + d.photos.credit; cur = i; }
+    function set(i) { var k = keys[i], p = d.photos.items[k]; big.src = img(k, 'full'); big.alt = p.alt; cur = i; }
     function open(i) {
       opener = btns[i]; var th = $('img', opener); th.style.viewTransitionName = 'lb-img';
       vt(function () { th.style.viewTransitionName = ''; set(i); big.style.viewTransitionName = 'lb-img'; lb.classList.add('open'); document.documentElement.style.overflow = 'hidden'; })
